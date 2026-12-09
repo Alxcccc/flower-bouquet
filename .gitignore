@@ -1,2 +1,11 @@
-/inspiration
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.mp3
 
+# Generated page (built by export_web.py)
+web/index.html
+
+# Reference material stays local only
+inspiration/
