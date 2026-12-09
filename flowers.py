@@ -4,10 +4,13 @@ Each generator returns a :class:`Part`: a cloud of sampled 3D points where
 every point carries a position, a surface normal (for lighting), an RGB
 colour and the ASCII character used to draw it.
 
-This module holds the shared container, the math helpers, and the pieces
-that build the bouquet itself: loose petals, stems, leaves and the ribbon.
-The flower heads (Gerbera, Tulip, Lavender, Baby's breath) are added in the
-next stage.
+This module holds the shared container, the math helpers, the flower heads
+(Gerbera, Tulip), the fillers (Lavender, Baby's breath), and the pieces that
+build the bouquet itself: loose petals, stems, leaves and the ribbon.
+
+Flowers are built in a local frame where +Y is the flower's facing axis and
+the base of the head sits at the origin.  :func:`frame` builds the rotation
+that points that axis anywhere in the bouquet.
 """
 
 import numpy as np
@@ -108,6 +111,226 @@ def lerp(a, b, t):
 def bezier(p0, p1, p2, t):
     t = np.asarray(t)[:, None]
     return (1 - t) ** 2 * p0 + 2 * (1 - t) * t * p1 + t ** 2 * p2
+
+
+# ---------------------------------------------------------------------------
+# Gerbera: strap-shaped ray petals round a big two-tone disc
+# ---------------------------------------------------------------------------
+def gerbera(petal, center=((0.22, 0.10, 0.04), (0.74, 0.44, 0.09)),
+            radius=0.18, petal_w=0.17, n_petals=24, layers=2,
+            droop=0.32, cup=0.35, notch=True, n_center=420, rng=None):
+    """A Gerbera daisy built petal by petal.
+
+    A large domed disc of florets sits in the middle, ringed by staggered
+    rings of long, strap-shaped ray petals.  Petals leave the base almost
+    upright, arch out, cup across their width and fall away at the rounded
+    tips, which is what gives the flower its full, round face.
+    """
+    rng = rng or np.random.default_rng()
+    inner, outer = np.asarray(center[0], np.float64), np.asarray(center[1], np.float64)
+    parts = []
+
+    # Domed disc on a Fibonacci (phyllotaxis) spiral.
+    rc = radius * 0.34
+    i = np.arange(n_center)
+    rr = rc * np.sqrt((i + 0.5) / n_center)
+    a = i * GOLDEN
+    dome = 0.5 * rc * (1 - (rr / rc) ** 2) + 0.02 * radius
+    P = np.stack([rr * np.cos(a), dome, rr * np.sin(a)], -1)
+    N = normalize(np.stack([P[:, 0] * 1.6, np.full(n_center, rc), P[:, 2] * 1.6], -1))
+    t = rr / rc
+    ccol = lerp(inner, outer, t ** 0.7)                  # dark eye -> warm rim
+    ch = np.where(i % 3 == 0, ci('o'),
+                  np.where(t < 0.35, ci('%'), np.where(t < 0.75, ci('*'), ci(':'))))
+    parts.append(Part(P, N, np.clip(ccol, 0, 1), ch))
+
+    # Ring of small upright florets frilling the rim of the disc.
+    n_frill = 28
+    for k in range(n_frill):
+        ang = TAU * k / n_frill + rng.normal(0, 0.03)
+        c = np.array([rc * 0.94 * np.cos(ang),
+                      dome.max() * 0.55 + 0.003 * rng.normal(),
+                      rc * 0.94 * np.sin(ang)])
+        m = 10
+        j = np.arange(m)
+        zz = 1 - 2 * (j + 0.5) / m
+        rq = np.sqrt(1 - zz ** 2)
+        d = np.stack([rq * np.cos(j * GOLDEN), zz, rq * np.sin(j * GOLDEN)], -1)
+        tint = outer * rng.uniform(0.7, 1.0)
+        parts.append(Part(c + d * radius * 0.05, d, tint,
+                          np.where(j % 2, ci(':'), ci('o'))))
+
+    # Ray petals: tapered straps that rise, cup and droop at the tips.
+    L = radius - rc * 0.82
+    n_s, n_w = 26, 9
+    s = np.linspace(0, 1, n_s)[:, None]
+    w = np.linspace(-1, 1, n_w)[None, :]
+    for layer in range(layers):
+        count = n_petals if layer == 0 else n_petals - 2
+        for k in range(count):
+            ang = TAU * (k + 0.5 * layer) / count + rng.normal(0, 0.04)
+            ln = L * rng.uniform(0.9, 1.04) * (1.0 if layer == 0 else 0.82)
+            # Strap profile: narrow base, near-parallel sides, rounded tip.
+            prof = np.sin(np.pi * np.clip(0.04 + 0.92 * s, 0, 0.96)) ** 0.35
+            hw = ln * petal_w * prof * (0.72 + 0.28 * np.clip(s * 2.5, 0, 1))
+            if notch:                                     # Gerbera's soft notched tip
+                hw = hw * (1 - 0.22 * np.exp(-((s - 1) / 0.1) ** 2))
+            radial = rc * 0.82 + ln * s
+            lift = ln * (0.42 * s - droop * s ** 2)
+            lift = lift + cup * ln * w ** 2 * np.sin(np.pi * s)
+            if layer:
+                lift = lift * 0.9 + 0.015 * radius
+            lat = w * hw
+            ca, sa = np.cos(ang), np.sin(ang)
+            Pp = np.stack([radial * ca - lat * sa,
+                           np.broadcast_to(lift, lat.shape),
+                           radial * sa + lat * ca], -1)
+            Np = grid_normals(Pp)
+            Np[Np[..., 1] < 0] *= -1
+            shade = 0.84 + 0.16 * np.cos(np.pi * w)       # midrib groove
+            pc = np.asarray(petal)[None, None, :] * shade[..., None]
+            pc = pc * (0.72 + 0.4 * np.clip(s, 0, 1))[..., None]   # shadowed base
+            if layer:
+                pc = pc * 0.88
+            pch = np.full(lat.shape, ci('*'), np.uint8)
+            pch[np.abs(np.broadcast_to(w, lat.shape)) < 0.3] = ci('o')
+            pch[np.broadcast_to(s, lat.shape) < 0.14] = ci('+')
+            pch[np.broadcast_to(s, lat.shape) > 0.9] = ci('%')
+            parts.append(Part(Pp.reshape(-1, 3), Np.reshape(-1, 3),
+                              np.clip(pc, 0, 1).reshape(-1, 3), pch.ravel()))
+    return Part.concat(parts)
+
+
+# ---------------------------------------------------------------------------
+# Tulip: two interlocking rings of broad, cupped tepals
+# ---------------------------------------------------------------------------
+def tulip(petal, center=(0.95, 0.72, 0.20), radius=0.14, height=0.26,
+          n_tepals=3, layers=2, cup=0.55, rng=None):
+    """A tulip built from six tepals: two rings of three, offset by 60 deg.
+
+    Each tepal sweeps out from the base and up into a rounded cup, its edges
+    curling inward, so the flower reads as an egg-shaped goblet from every
+    side.  A small golden pistil and anther ring sits inside the cup.
+    """
+    rng = rng or np.random.default_rng()
+    petal = np.asarray(petal, np.float64)
+    ctr = np.asarray(center, np.float64)
+    parts = []
+    n_s, n_w = 24, 11
+    s = np.linspace(0, 1, n_s)[:, None]
+    w = np.linspace(-1, 1, n_w)[None, :]
+    for layer in range(layers):
+        # Outer ring wider and taller; inner ring tucked inside and offset.
+        scale_r = 1.0 if layer == 0 else 0.82
+        scale_h = 1.0 if layer == 0 else 0.93
+        for k in range(n_tepals):
+            ang0 = TAU * (k + 0.5 * layer) / n_tepals
+            half = np.pi / n_tepals * 1.12                # broad, overlapping span
+            shape = np.sin(np.pi * np.clip(0.12 + 0.84 * s, 0, 0.93)) ** 0.5
+            ph = ang0 + w * half * shape
+            r0 = radius * 0.12 * scale_r
+            spread = radius * 0.62 * scale_r
+            rr = r0 + spread * (0.35 * s + 0.65 * s ** 0.8)
+            rr = rr * (1 - cup * 0.45 * s * np.abs(w) ** 2)   # edges curl inward
+            y = height * scale_h * (s ** 0.85)
+            y = y - height * cup * 0.10 * s ** 2 * np.abs(w) ** 2
+            P = np.stack([rr * np.cos(ph), y, rr * np.sin(ph)], -1)
+            N = grid_normals(P)
+            out = np.stack([P[..., 0], np.zeros_like(P[..., 1]), P[..., 2]], -1)
+            N = N * np.sign(np.sum(N * out, -1, keepdims=True) + 1e-9)
+            T = np.broadcast_to(s, rr.shape)
+            W = np.broadcast_to(w, rr.shape)
+            col = petal * (0.7 + 0.32 * T ** 0.6)[..., None]      # shadowed base
+            seam = 1 - 0.22 * np.clip((np.abs(W) - 0.7) / 0.3, 0, 1) ** 1.5
+            col = col * seam[..., None]
+            if layer:
+                col = col * 0.9
+            ch = np.full(rr.shape, ci('o'), np.uint8)
+            ch[T < 0.25] = ci(':')
+            ch[(T > 0.8) | (np.abs(W) > 0.75)] = ci('*')
+            parts.append(Part(P.reshape(-1, 3), N.reshape(-1, 3),
+                              np.clip(col, 0, 1).reshape(-1, 3), ch.ravel()))
+
+    # Golden pistil inside the cup, ringed by six anthers.
+    m = 60
+    i = np.arange(m)
+    zz = 1 - 2 * (i + 0.5) / m
+    rq = np.sqrt(1 - zz ** 2)
+    d = np.stack([rq * np.cos(i * GOLDEN), zz, rq * np.sin(i * GOLDEN)], -1)
+    parts.append(Part(d * radius * 0.16 + np.array([0, height * 0.42, 0]), d,
+                      ctr, ci('+')))
+    for k in range(6):
+        ang = TAU * k / 6
+        base = np.array([0.0, height * 0.3, 0.0])
+        tip = np.array([radius * 0.16 * np.cos(ang), height * 0.52,
+                        radius * 0.16 * np.sin(ang)])
+        parts.append(stem(base, (base + tip) / 2, tip, radius=radius * 0.035,
+                          n=8, k=4, color=ctr))
+    return Part.concat(parts)
+
+
+# ---------------------------------------------------------------------------
+# Lavender: a spike of tiny florets whorled up a tapering stalk
+# ---------------------------------------------------------------------------
+def lavender(length=0.34, color=(0.62, 0.36, 0.9), rng=None):
+    rng = rng or np.random.default_rng()
+    parts = []
+    n_whorl = 34
+    pts, nrms, cols, chs = [], [], [], []
+    for j in range(n_whorl):
+        s = j / (n_whorl - 1)
+        y = length * s
+        bend = 0.06 * length * s ** 2                        # spike nods over
+        spread = 0.028 * (1 - 0.65 * s) + 0.004
+        rf = 0.014 * (1 - 0.55 * s) + 0.004
+        for k in range(5):
+            a = TAU * k / 5 + j * 0.9
+            c = np.array([spread * np.cos(a) + bend, y, spread * np.sin(a)])
+            # tiny floret: a small sphere sampled with a Fibonacci lattice
+            m = 18
+            i = np.arange(m)
+            zz = 1 - 2 * (i + 0.5) / m
+            rr = np.sqrt(1 - zz ** 2)
+            th = i * GOLDEN
+            d = np.stack([rr * np.cos(th), zz, rr * np.sin(th)], -1)
+            pts.append(c + d * rf * rng.uniform(0.8, 1.2))
+            nrms.append(normalize(d + np.array([np.cos(a), 0, np.sin(a)])))
+            tint = rng.uniform(0.75, 1.15)
+            base = np.asarray(color) * tint
+            if s > 0.85:
+                base = base * 0.8 + np.array([0.25, 0.15, 0.35]) * 0.2
+            cols.append(np.broadcast_to(base, (m, 3)))
+            ch = np.where(i % 4 == 0, ci('*'), np.where(i % 2, ci('o'), ci(':')))
+            chs.append(ch)
+    parts.append(Part(np.concatenate(pts), np.concatenate(nrms),
+                      np.clip(np.concatenate(cols), 0, 1), np.concatenate(chs)))
+    parts.append(stem(np.zeros(3), np.array([0, length * 0.5, 0]),
+                      np.array([0.06 * length, length, 0]), radius=0.005, n=40))
+    return Part.concat(parts)
+
+
+# ---------------------------------------------------------------------------
+# Baby's breath / small filler sprays
+# ---------------------------------------------------------------------------
+def sprig(color=(0.97, 0.95, 1.0), n_heads=16, spread=0.09, rng=None):
+    rng = rng or np.random.default_rng()
+    parts = []
+    for _ in range(n_heads):
+        d = normalize(np.array([rng.normal(0, 0.6), 1.0, rng.normal(0, 0.6)]))
+        tip = d * spread * rng.uniform(0.5, 1.0)
+        parts.append(stem(np.zeros(3), tip * 0.5 + np.array([0, 0.01, 0]),
+                          tip, radius=0.0025, n=12, color=(0.35, 0.55, 0.3)))
+        m = 26
+        i = np.arange(m)
+        zz = 1 - 2 * (i + 0.5) / m
+        rr = np.sqrt(1 - zz ** 2)
+        th = i * GOLDEN
+        dd = np.stack([rr * np.cos(th), zz, rr * np.sin(th)], -1)
+        r = 0.012 * rng.uniform(0.7, 1.2)
+        tint = np.asarray(color) * rng.uniform(0.85, 1.0)
+        ch = np.where(i % 3 == 0, ci('*'), np.where(i % 3 == 1, ci('.'), ci('o')))
+        parts.append(Part(tip + dd * r, dd, tint, ch))
+    return Part.concat(parts)
 
 
 # ---------------------------------------------------------------------------
