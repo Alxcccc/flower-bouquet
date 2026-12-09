@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A bouquet for you ✿</title>
+<meta name="description" content="A spinning bouquet drawn in coloured ASCII characters, with a note just for you.">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  /* One terminal window, centred on pure black: the bouquet is the whole page. */
+  :root {
+    --bg: #000000;
+    --panel: #0c0c0e;
+    --line: #26262c;
+    --fg: #e6e6ea;
+    --muted: #8d8d98;
+    --accent: #ff5fa8;      /* ribbon pink */
+    --rose: #ff4d6d;        /* Open and Replay buttons */
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--mono);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px 16px 28px;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .stage {
+    width: min(100%, 880px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+  }
+  .stage.open { opacity: 1; }
+  .term {
+    /* as wide as fits, but never taller than the screen (canvas ~1.07x as
+       tall as wide, plus the bar, the note and the Replay button) */
+    width: min(100%, 880px, calc((100vh - 280px) * 0.93));
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgb(255 95 168 / 0.07);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .dots { display: flex; gap: 7px; width: 47px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  .dots i:nth-child(1) { background: #ff5f57; }
+  .dots i:nth-child(2) { background: #febc2e; }
+  .dots i:nth-child(3) { background: #28c840; }
+  .bar .name {
+    flex: 1;
+    text-align: center;
+    letter-spacing: 0.02em;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .screen { background: var(--bg); }
+  canvas { display: block; width: 100%; height: auto; }
+  /* The note lives inside the window, under the bouquet. */
+  .note { padding: 2px 22px 24px; text-align: center; }
+  .note-to {
+    margin: 0;
+    font: 500 12px var(--mono);
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .note-msg {
+    margin: 8px 0 4px;
+    font: italic 400 clamp(24px, 4vw, 38px) / 1.15 var(--serif);
+    color: #f6f2f8;
+    overflow-wrap: anywhere;
+  }
+  .note-from {
+    margin: 0;
+    font: 600 13px var(--mono);
+    color: var(--accent);
+  }
+  .caret {
+    display: inline-block;
+    width: 2px;
+    height: 0.85em;
+    margin-left: 2px;
+    vertical-align: -0.06em;
+    background: var(--accent);
+    animation: blink 1s steps(1) infinite;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 16px;
+    min-height: 38px;
+  }
+  button {
+    font: 600 13px var(--mono);
+    color: var(--bg);
+    background: var(--accent);
+    border: 0;
+    border-radius: 8px;
+    padding: 9px 16px;
+    cursor: pointer;
+  }
+  #replay {
+    background: transparent;
+    color: var(--rose);
+    border: 1px solid var(--rose);
+    padding: 10px 18px;
+  }
+  button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  #status { font-size: 12px; color: var(--muted); min-height: 1em; }
+  #status:empty { display: none; }
+  /* The embedded player runs invisibly; shown only if a browser refuses to
+     start it from our own Open button. */
+  .sc {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sc.show {
+    position: static;
+    width: min(100%, 880px);
+    height: 20px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #gate {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    transition: opacity 0.8s ease;
+  }
+  #gate.leaving { opacity: 0; pointer-events: none; }
+  #gate .heart { color: var(--rose); font-size: 22px; animation: beat 1.6s ease-in-out infinite; }
+  #open {
+    font: 700 16px var(--mono);
+    letter-spacing: 0.03em;
+    padding: 14px 44px;
+    border-radius: 999px;
+    color: #000;
+    background: var(--rose);
+    box-shadow: 0 0 28px rgb(255 77 109 / 0.45);
+    animation: glow 2.4s ease-in-out infinite;
+  }
+  @keyframes beat { 0%, 100% { opacity: 0.35; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.08); } }
+  @keyframes glow { 0%, 100% { box-shadow: 0 0 18px rgb(255 77 109 / 0.30); } 50% { box-shadow: 0 0 36px rgb(255 77 109 / 0.65); } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .stage, #gate { transition: none; }
+    #gate .heart, #open, .caret { animation: none; }
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="gate" aria-live="polite">
+  <span class="heart" id="wait" aria-label="Loading">♡</span>
+  <button id="open" type="button" hidden>Open</button>
+</div>
+
+<div class="stage" id="stage">
+  <div class="term">
+    <div class="bar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="name" id="bar-name">~/for-you</span>
+      <span style="width:47px"></span>
+    </div>
+    <div class="screen">
+      <canvas id="screen" width="880" height="920" aria-label="A spinning bouquet of Gerberas and Tulips drawn in coloured ASCII characters"></canvas>
+      <div class="note">
+        <p class="note-to" id="note-to" hidden></p>
+        <p class="note-msg"><span id="msg"></span><span class="caret" id="caret" aria-hidden="true"></span></p>
+        <p class="note-from" id="note-from" hidden></p>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="replay" type="button">Replay bloom</button>
+    <span id="status" role="status"></span>
+  </div>
+</div>
+
+<iframe id="sc" class="sc" title="I Root — Michael Nau" allow="autoplay; encrypted-media"
+        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A309952156&amp;color=%23ff5fa8&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+const META = __META__;
+const BLOB = "__BLOB__";
+
+// The link may override the baked-in note: ?msg=...&to=...&from=...&title=...
+try {
+  const params = new URLSearchParams(location.search);
+  for (const key of ['message', 'to', 'from', 'title']) {
+    if (params.has(key)) META[key] = params.get(key);
+  }
+} catch (e) {}
+
+const canvas = document.getElementById('screen');
+const ctx = canvas.getContext('2d');
+const statusEl = document.getElementById('status');
+const { w: W, h: H, n: N, period: PERIOD, chars: CHARS, palette } = META;
+const COLORS = [null, ...palette];
+const BG = '#000000';
+const replayBtn = document.getElementById('replay');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// The first NI frames are the bloom (played once, INTRO seconds long); the
+// N frames after them loop forever.
+const INTRO = META.intro, NI = META.ni;
+const message = [...(META.message || '')];
+
+// ---- The note --------------------------------------------------------------
+const toEl = document.getElementById('note-to');
+const fromEl = document.getElementById('note-from');
+const msgEl = document.getElementById('msg');
+const caret = document.getElementById('caret');
+const barName = document.getElementById('bar-name');
+const title = META.title || '~/for-you';
+barName.textContent = title;
+document.title = META.to ? `For ${META.to} ✿` : 'A bouquet for you ✿';
+if (META.to) { toEl.textContent = `For ${META.to}`; toEl.hidden = false; }
+if (META.from) { fromEl.textContent = `— ${META.from}`; fromEl.hidden = false; }
+
+const TYPE_DELAY = 900;    // ms after the reveal before typing starts
+const TYPE_MS = 34;        // ms per character
+let typing = { start: 0, shown: 0, done: false };
+
+function startTyping() {
+  msgEl.textContent = '';
+  typing.shown = 0;
+  typing.done = !message.length;
+  caret.hidden = typing.done;
+  if (typing.done) return;
+  if (reduced) {
+    msgEl.textContent = message.join('');
+    typing.shown = message.length;
+    typing.done = true;
+    caret.hidden = true;
+    return;
+  }
+  typing.start = performance.now() + TYPE_DELAY;
+}
+
+function tickTyping(now) {
+  if (typing.done) return;
+  if (now < typing.start) return;
+  const n = Math.min(message.length, Math.floor((now - typing.start) / TYPE_MS));
+  if (n !== typing.shown) {
+    typing.shown = n;
+    msgEl.textContent = message.slice(0, n).join('');
+  }
+  if (typing.shown >= message.length) {
+    typing.done = true;
+    setTimeout(() => { caret.hidden = true; }, 900);
+  }
+}
+
+// ---- Frame player ----------------------------------------------------------
+let frames = null, playing = false, frameIdx = -1, t0 = performance.now(), offset = 0;
+function indexAt(elapsed) {
+  elapsed = Math.max(0, elapsed);     // a frame stamped just before a tap
+  if (elapsed < INTRO) return Math.min(NI - 1, Math.floor(elapsed / INTRO * NI));
+  return NI + Math.floor(((elapsed - INTRO) % PERIOD) / PERIOD * N) % N;
+}
+let cw = 0, chh = 0, fs = 0;
+
+function layout() {
+  const cssW = canvas.parentElement.clientWidth;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cw = cssW / W;                 // a cell is half as wide as it is tall
+  chh = cw * 2.05;
+  fs = cw / 0.6;
+  canvas.style.height = (chh * H) + 'px';
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(chh * H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.font = `700 ${fs}px "JetBrains Mono", ui-monospace, Menlo, monospace`;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center';
+}
+
+function draw(i) {
+  ctx.fillStyle = BG;
+  ctx.fillRect(0, 0, cw * W, chh * H);
+  if (!frames) return;
+  const base = i * W * H;
+  let last = -1;
+  for (let y = 0; y < H; y++) {
+    const cy = (y + 0.5) * chh;
+    for (let x = 0; x < W; x++) {
+      const v = frames[base + y * W + x];
+      if (!v) continue;
+      const c = v >> 4;
+      if (c !== last) { ctx.fillStyle = COLORS[c]; last = c; }
+      ctx.fillText(CHARS[v & 15], (x + 0.5) * cw, cy);
+    }
+  }
+}
+
+function tick(now) {
+  if (playing) {
+    const i = indexAt((now - t0) / 1000 + offset);
+    if (i !== frameIdx) { frameIdx = i; draw(i); }
+    tickTyping(now);
+  }
+  requestAnimationFrame(tick);
+}
+
+async function decode() {
+  const bin = Uint8Array.from(atob(BLOB), ch => ch.charCodeAt(0));
+  const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate'));
+  const buf = await new Response(stream).arrayBuffer();
+  return new Uint16Array(buf);
+}
+
+window.addEventListener('resize', () => { layout(); if (frameIdx >= 0) draw(frameIdx); });
+
+// ---- Opening and music -----------------------------------------------------
+// "I Root" by Michael Nau streams from SoundCloud through an invisible
+// embedded player, driven by its Widget API; nothing is downloaded or rehosted.
+//
+// On load the page asks the player to start. If the browser lets it play
+// unprompted, the bouquet fades in with the music. If the browser holds sound
+// back until the visitor interacts (most phones), a black screen offers a
+// single "Open" button; that tap calls play() straight from the click handler,
+// so the tap itself counts as the permission, and the bouquet fades in at the
+// same moment. Should a browser still refuse, the next tap anywhere asks
+// again. Playback is never retried on its own.
+const gate = document.getElementById('gate');
+const openBtn = document.getElementById('open');
+const waitHeart = document.getElementById('wait');
+const stage = document.getElementById('stage');
+const scFrame = document.getElementById('sc');
+let widget = null, scReady = false, scPlaying = false, failed = false;
+let phase = 'deciding';            // deciding -> gate -> open
+let wantPlay = true, fallbackTimer = 0, decideTimer = 0, framesReady = false, revealed = false;
+
+const TAP_EVENTS = ['pointerdown', 'touchend', 'keydown'];
+function onTap() { if (!scPlaying) play(); }
+function waitForTap() { TAP_EVENTS.forEach(e => window.addEventListener(e, onTap, { capture: true })); }
+function stopWaitingForTap() { TAP_EVENTS.forEach(e => window.removeEventListener(e, onTap, { capture: true })); }
+
+function startBouquet() {
+  if (!framesReady || !revealed) return;
+  layout();
+  t0 = performance.now();
+  offset = 0;
+  frameIdx = -1;
+  playing = !reduced;
+  startTyping();
+  if (reduced) draw(NI);             // reduced motion: one still, fully bloomed
+}
+function reveal() {
+  if (revealed) return;
+  revealed = true;
+  phase = 'open';
+  clearTimeout(decideTimer);
+  gate.classList.add('leaving');
+  setTimeout(() => { gate.hidden = true; }, 900);
+  stage.classList.add('open');
+  startBouquet();
+}
+function showGate() {
+  if (phase !== 'deciding') return;
+  phase = 'gate';
+  waitHeart.hidden = true;
+  openBtn.hidden = false;
+  openBtn.focus({ preventScroll: true });
+}
+
+function setPlaying(on) {
+  scPlaying = on;
+  if (on) {
+    clearTimeout(fallbackTimer);
+    stopWaitingForTap();
+    if (!revealed) reveal();          // autoplay was allowed (even if slow to start)
+  }
+}
+function play() {
+  wantPlay = true;
+  if (scReady) widget.play();         // called inside the tap handler
+}
+// After a tap that should have started the song: if nothing is playing a few
+// seconds later, show the player's own bar for one direct tap.
+function expectPlayback() {
+  clearTimeout(fallbackTimer);
+  fallbackTimer = setTimeout(() => {
+    if (scPlaying || failed) return;
+    scFrame.classList.add('show');
+    waitForTap();                     // try again on the next tap anywhere
+  }, 3500);
+}
+function musicUnavailable() {
+  if (failed) return;
+  failed = true;
+  clearTimeout(fallbackTimer);
+  if (!revealed) reveal();            // the flowers carry on quietly
+}
+
+openBtn.addEventListener('click', () => { play(); reveal(); expectPlayback(); });
+
+function initPlayer() {
+  if (!window.SC || !SC.Widget) { musicUnavailable(); return; }
+  widget = SC.Widget(scFrame);
+  const E = SC.Widget.Events;
+  widget.bind(E.READY, () => {
+    scReady = true;
+    setPlaying(false);
+    if (phase === 'deciding') {
+      widget.play();                             // autoplay attempt, once
+      decideTimer = setTimeout(showGate, 3000);
+    } else if (wantPlay) {
+      widget.play();                             // tapped before the player was ready
+    }
+  });
+  // A blocked attempt reports PLAY then PAUSE straight away, so the song only
+  // counts as playing once it is actually moving.
+  widget.bind(E.PLAY_PROGRESS, () => { if (!scPlaying && wantPlay) setPlaying(true); });
+  widget.bind(E.PAUSE, () => { setPlaying(false); if (phase === 'deciding') showGate(); });
+  widget.bind(E.FINISH, () => { widget.seekTo(0); widget.play(); });   // play it again
+  widget.bind(E.ERROR, musicUnavailable);
+  setTimeout(() => { if (!scReady) musicUnavailable(); }, 12000);
+  // A slow connection shouldn't leave a black screen: offer the button.
+  setTimeout(() => { if (!scPlaying) showGate(); }, 6000);
+}
+initPlayer();
+
+replayBtn.addEventListener('click', () => {
+  if (!revealed) return;
+  t0 = performance.now();
+  offset = 0;
+  frameIdx = -1;
+  playing = !reduced;
+  startTyping();
+  if (reduced) draw(NI);
+});
+
+(async () => {
+  layout();
+  draw(0);
+  try { await document.fonts.load('700 16px "JetBrains Mono"'); } catch (e) {}
+  try { await document.fonts.load('italic 32px "Instrument Serif"'); } catch (e) {}
+  try {
+    frames = await decode();
+  } catch (e) {
+    statusEl.textContent = 'This browser could not unpack the animation. Try a current Chrome, Safari or Firefox.';
+    reveal();
+    return;
+  }
+  framesReady = true;
+  layout();
+  draw(0);
+  requestAnimationFrame(tick);
+  startBouquet();
+})();
+</script>
+</body>
+</html>
