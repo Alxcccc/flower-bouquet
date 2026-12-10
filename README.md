@@ -1,9 +1,10 @@
 # ASCII Flower Bouquet
 
-A hand-tied bouquet of **Gerberas and Tulips** in soft pastels, built from 3D
-math and drawn in ASCII on pure black. The flowers open together from closed
-buds, then the bouquet turns a full 360° while petals drift, swirl and tumble
-around it. On the web page a note types itself out underneath the bouquet.
+A hand-tied bouquet of **Gerberas and Tulips** in vivid pinks, corals, creams,
+butter yellows and lilacs, built from 3D math and drawn in ASCII on pure black.
+The flowers open together from closed buds, then the bouquet turns a full 360°
+while petals drift, swirl and tumble around it. On the web page a note types
+itself out underneath the bouquet.
 
 Everything is procedural: every petal, leaf, stem and the ribbon is a cloud of
 sampled 3D points (each with position, surface normal, colour and glyph). Every

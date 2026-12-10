@@ -116,7 +116,7 @@ def bezier(p0, p1, p2, t):
 # ---------------------------------------------------------------------------
 # Gerbera: strap-shaped ray petals round a big two-tone disc
 # ---------------------------------------------------------------------------
-def gerbera(petal, center=((0.22, 0.10, 0.04), (0.74, 0.44, 0.09)),
+def gerbera(outer, inner=None, center=((0.22, 0.10, 0.04), (0.74, 0.44, 0.09)),
             radius=0.18, petal_w=0.17, n_petals=24, layers=2,
             droop=0.32, cup=0.35, notch=True, n_center=420, rng=None):
     """A Gerbera daisy built petal by petal.
@@ -125,9 +125,14 @@ def gerbera(petal, center=((0.22, 0.10, 0.04), (0.74, 0.44, 0.09)),
     rings of long, strap-shaped ray petals.  Petals leave the base almost
     upright, arch out, cup across their width and fall away at the rounded
     tips, which is what gives the flower its full, round face.
+
+    ``outer`` is the lit petal colour and ``inner`` the deeper tone tucked
+    into the base and seams; each petal blends between them.
     """
     rng = rng or np.random.default_rng()
-    inner, outer = np.asarray(center[0], np.float64), np.asarray(center[1], np.float64)
+    outer = np.asarray(outer, np.float64)
+    inner = np.asarray(outer * 0.55 if inner is None else inner, np.float64)
+    c_inner, c_outer = np.asarray(center[0], np.float64), np.asarray(center[1], np.float64)
     parts = []
 
     # Domed disc on a Fibonacci (phyllotaxis) spiral.
@@ -139,7 +144,7 @@ def gerbera(petal, center=((0.22, 0.10, 0.04), (0.74, 0.44, 0.09)),
     P = np.stack([rr * np.cos(a), dome, rr * np.sin(a)], -1)
     N = normalize(np.stack([P[:, 0] * 1.6, np.full(n_center, rc), P[:, 2] * 1.6], -1))
     t = rr / rc
-    ccol = lerp(inner, outer, t ** 0.7)                  # dark eye -> warm rim
+    ccol = lerp(c_inner, c_outer, t ** 0.7)              # dark eye -> warm rim
     ch = np.where(i % 3 == 0, ci('o'),
                   np.where(t < 0.35, ci('%'), np.where(t < 0.75, ci('*'), ci(':'))))
     parts.append(Part(P, N, np.clip(ccol, 0, 1), ch))
@@ -187,11 +192,12 @@ def gerbera(petal, center=((0.22, 0.10, 0.04), (0.74, 0.44, 0.09)),
                            radial * sa + lat * ca], -1)
             Np = grid_normals(Pp)
             Np[Np[..., 1] < 0] *= -1
-            shade = 0.84 + 0.16 * np.cos(np.pi * w)       # midrib groove
-            pc = np.asarray(petal)[None, None, :] * shade[..., None]
-            pc = pc * (0.72 + 0.4 * np.clip(s, 0, 1))[..., None]   # shadowed base
+            T = np.broadcast_to(s, lat.shape)
+            shade = 0.9 + 0.1 * np.cos(np.pi * np.broadcast_to(w, lat.shape))
+            pc = lerp(inner, outer, 0.3 + 0.7 * T ** 0.8)  # deep base -> vivid tip
+            pc = pc * (shade * (0.9 + 0.1 * T))[..., None]
             if layer:
-                pc = pc * 0.88
+                pc = pc * 0.92
             pch = np.full(lat.shape, ci('*'), np.uint8)
             pch[np.abs(np.broadcast_to(w, lat.shape)) < 0.3] = ci('o')
             pch[np.broadcast_to(s, lat.shape) < 0.14] = ci('+')
@@ -204,16 +210,18 @@ def gerbera(petal, center=((0.22, 0.10, 0.04), (0.74, 0.44, 0.09)),
 # ---------------------------------------------------------------------------
 # Tulip: two interlocking rings of broad, cupped tepals
 # ---------------------------------------------------------------------------
-def tulip(petal, center=(0.95, 0.72, 0.20), radius=0.14, height=0.26,
+def tulip(outer, inner=None, center=(0.96, 0.80, 0.30), radius=0.14, height=0.26,
           n_tepals=3, layers=2, cup=0.55, rng=None):
     """A tulip built from six tepals: two rings of three, offset by 60 deg.
 
     Each tepal sweeps out from the base and up into a rounded cup, its edges
     curling inward, so the flower reads as an egg-shaped goblet from every
-    side.  A small golden pistil and anther ring sits inside the cup.
+    side.  ``outer`` is the lit colour and ``inner`` the deeper tone at the
+    base and seams.  A small golden pistil and anther ring sits inside the cup.
     """
     rng = rng or np.random.default_rng()
-    petal = np.asarray(petal, np.float64)
+    outer = np.asarray(outer, np.float64)
+    inner = np.asarray(outer * 0.55 if inner is None else inner, np.float64)
     ctr = np.asarray(center, np.float64)
     parts = []
     n_s, n_w = 24, 11
@@ -240,11 +248,11 @@ def tulip(petal, center=(0.95, 0.72, 0.20), radius=0.14, height=0.26,
             N = N * np.sign(np.sum(N * out, -1, keepdims=True) + 1e-9)
             T = np.broadcast_to(s, rr.shape)
             W = np.broadcast_to(w, rr.shape)
-            col = petal * (0.7 + 0.32 * T ** 0.6)[..., None]      # shadowed base
-            seam = 1 - 0.22 * np.clip((np.abs(W) - 0.7) / 0.3, 0, 1) ** 1.5
-            col = col * seam[..., None]
+            col = lerp(inner, outer, 0.22 + 0.78 * T ** 0.85)    # deep base -> lit tip
+            seam = np.clip((np.abs(W) - 0.72) / 0.28, 0, 1) ** 1.5
+            col = col * (1 - 0.2 * seam)[..., None]              # richer overlapping edges
             if layer:
-                col = col * 0.9
+                col = col * 0.92
             ch = np.full(rr.shape, ci('o'), np.uint8)
             ch[T < 0.25] = ci(':')
             ch[(T > 0.8) | (np.abs(W) > 0.75)] = ci('*')

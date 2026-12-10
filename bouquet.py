@@ -1,6 +1,6 @@
 """Arrange Gerberas and Tulips into a hand-tied bouquet.
 
-Silhouette: a rounded spray of soft pastel heads on top, a skirt of green
+Silhouette: a rounded spray of vivid blooms on top, a skirt of green
 leaves underneath, and every stem converging into a long, slim bundle tied
 with a blush-pink ribbon.
 
@@ -19,25 +19,26 @@ import numpy as np
 import flowers as F
 
 # Palette ------------------------------------------------------------------
-# (outer, inner) pairs: petal tips stay light, the base and seams sink into
-# the inner tone.  All soft pastels.
+# (outer, inner) pairs: petal tips stay bright, the base and seams sink into
+# a deep, saturated inner tone.  Same five colour families, full chroma so
+# they glow against the black instead of fading to grey.
 PASTELS = {
-    'blush': ((1.00, 0.72, 0.80), (0.88, 0.45, 0.60)),
-    'peach': ((1.00, 0.78, 0.64), (0.92, 0.54, 0.40)),
-    'cream': ((1.00, 0.99, 0.95), (0.90, 0.85, 0.76)),
-    'butter': ((1.00, 0.96, 0.68), (0.92, 0.76, 0.32)),
-    'lilac': ((0.88, 0.78, 1.00), (0.64, 0.48, 0.88)),
+    'blush': ((1.00, 0.36, 0.66), (0.82, 0.10, 0.38)),
+    'peach': ((1.00, 0.46, 0.20), (0.85, 0.19, 0.04)),
+    'cream': ((1.00, 0.93, 0.80), (0.92, 0.62, 0.34)),
+    'butter': ((1.00, 0.87, 0.14), (0.90, 0.53, 0.03)),
+    'lilac': ((0.74, 0.36, 1.00), (0.45, 0.12, 0.80)),
 }
 FAMILY = {'blush': 'pink', 'peach': 'warm', 'cream': 'white',
           'butter': 'warm', 'lilac': 'purple'}
 
-GERBERA_CENTER = ((0.24, 0.11, 0.05), (0.88, 0.58, 0.14))  # dark eye -> gold rim
-TULIP_CENTER = (0.96, 0.80, 0.30)
+GERBERA_CENTER = ((0.24, 0.11, 0.05), (0.92, 0.60, 0.10))  # dark eye -> gold rim
+TULIP_CENTER = (0.98, 0.78, 0.20)
 
-LEAF_GREENS = [(0.42, 0.85, 0.45), (0.32, 0.72, 0.40),
-               (0.55, 0.90, 0.50), (0.30, 0.64, 0.36)]
-STEM_GREEN = (0.35, 0.72, 0.42)
-RIBBON_PINK = (1.00, 0.62, 0.74)
+LEAF_GREENS = [(0.30, 1.00, 0.34), (0.22, 0.86, 0.28),
+               (0.48, 1.00, 0.40), (0.18, 0.76, 0.24)]
+STEM_GREEN = (0.26, 0.88, 0.30)
+RIBBON_PINK = (1.00, 0.28, 0.60)
 
 SPRAY_C = np.array([0.0, -0.42, 0.0])  # centre of the cap the heads sit on
 SPRAY_R = 0.8
@@ -47,12 +48,12 @@ STEM_BOTTOM = -1.75
 
 
 def _head(kind, tint, rng, s=1.0):
-    outer = PASTELS[tint][0]
+    outer, inner = PASTELS[tint]
     if kind == 'gerbera':
-        return F.gerbera(outer, center=GERBERA_CENTER, radius=0.19 * s,
+        return F.gerbera(outer, inner, center=GERBERA_CENTER, radius=0.19 * s,
                          petal_w=0.16, n_petals=24, layers=2, droop=0.30,
                          rng=rng)
-    return F.tulip(outer, center=TULIP_CENTER, radius=0.15 * s,
+    return F.tulip(outer, inner, center=TULIP_CENTER, radius=0.15 * s,
                    height=0.27 * s, rng=rng)
 
 
@@ -148,7 +149,7 @@ def build(seed=7):
     for pos in gap_spots(6, 0.17, 0.3):
         R = F.frame(pos - SPRAY_C + np.array([0, 0.5, 0]), twist=rng.uniform(0, F.TAU))
         lav = F.lavender(length=rng.uniform(0.24, 0.3),
-                         color=np.array((0.78, 0.64, 1.0)) * rng.uniform(0.9, 1.05),
+                         color=np.array((0.70, 0.34, 1.0)) * rng.uniform(0.9, 1.05),
                          rng=rng)
         add(F.Part.concat([lav.transformed(R, pos), stem_to_bind(pos)]), sway=1.4)
     for pos in gap_spots(8, 0.16, 0.2):

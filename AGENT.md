@@ -23,15 +23,17 @@ It is a hybrid inspired by two reference projects located in `./inspiration/` (w
   - Keep **Lavender spikes** (`lavender`) and **Baby's Breath sprigs** (`sprig`) tucked into the gaps between the Gerbera and Tulip heads.
   - Keep the **40-leaf green skirt** (`leaf`), **quadratic Bézier stems** (`stem`), and **spiraled ribbon with knot and trailing tails** (`ribbon`).
 
-### B. Soft Pastel Color Palette (`bouquet.py` & `petals.py`)
-- Both Gerberas and Tulips must use a **Soft Pastel Mix**:
+### B. Vivid Same-Family Color Palette (`bouquet.py` & `petals.py`)
+- Both Gerberas and Tulips must use a **vivid mix** built from the same five
+  color families, with high chroma and a deep saturated inner tone so nothing
+  fades to grey against the black background:
   - **Blush Pink**
-  - **Soft Peach / Coral**
+  - **Peach / Coral**
   - **Creamy White**
   - **Butter Yellow**
-  - **Pastel Lilac / Lavender**
+  - **Lilac / Lavender**
 - The 19 main flower heads sit on a gently domed cap, alternating species (Gerberas & Tulips) and distributed so no two adjacent neighbors share the same color family, crowned by a focal Gerbera at the center.
-- The ribbon and drifting 3D falling petals (`petals.py`) must also use matching soft pastel tones.
+- The ribbon and drifting 3D falling petals (`petals.py`) must also use matching vivid tones.
 
 ### C. 3D Rendering & Bloom Animation (`renderer.py`)
 - **Simultaneous 3D Bloom:** Every flower head starts as a closed bud and unfolds outward over 16 seconds (`BLOOM_TIME = 16.0`), then maintains a subtle loopable breathing motion.

@@ -18,16 +18,16 @@ import numpy as np
 
 import flowers as F
 
-# Soft pastel petals that match the Gerberas and Tulips.
+# Bright petals that match the Gerberas and Tulips.
 COLORS = np.array([
-    (1.00, 0.72, 0.80),     # blush pink
-    (1.00, 0.78, 0.64),     # peach
-    (1.00, 0.98, 0.94),     # cream
-    (1.00, 0.93, 0.62),     # butter yellow
-    (0.86, 0.72, 1.00),     # pastel lilac
-    (1.00, 0.85, 0.90),     # pale pink (occasional)
+    (1.00, 0.36, 0.66),     # blush rose
+    (1.00, 0.48, 0.20),     # coral peach
+    (1.00, 0.96, 0.86),     # warm cream
+    (1.00, 0.86, 0.12),     # butter yellow
+    (0.74, 0.36, 1.00),     # vivid lilac
+    (1.00, 0.55, 0.78),     # bright pink (occasional)
 ], np.float32)
-COLOR_WEIGHTS = np.array([0.26, 0.24, 0.20, 0.10, 0.14, 0.06])
+COLOR_WEIGHTS = np.array([0.26, 0.24, 0.16, 0.12, 0.16, 0.06])
 
 
 class PetalSystem:
