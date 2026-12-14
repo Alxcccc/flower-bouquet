@@ -94,4 +94,10 @@ GitHub.
    push cannot replace the live page.
 
 The workflow is idempotent: if the target deployment is already active it
-exits, and a second scheduled run acts as a backup.
+exits, and a second scheduled run acts as a backup. It also runs a check-only
+pass when the workflow file changes, and `workflow_dispatch` defaults to that
+safe check mode.
+
+The role trusts only GitHub's OIDC subject for this repository's
+`gift-release` environment; the app name and target deployment id live in role
+tags rather than in the repository.
