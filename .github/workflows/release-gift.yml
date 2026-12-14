@@ -78,6 +78,23 @@ jobs:
           aws --version
           aws amplifygen3 help > /dev/null
 
+      - name: Validate the AWS_ROLE_ARN repository variable
+        if: steps.prep.outputs.mode != 'skip'
+        shell: bash
+        env:
+          ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ROLE_ARN" ]; then
+            echo "::error::Repository variable AWS_ROLE_ARN is missing (Settings -> Secrets and variables -> Actions -> Variables)."
+            exit 1
+          fi
+          case "$ROLE_ARN" in
+            arn:aws:iam::*:role/*) ;;
+            *) echo "::error::AWS_ROLE_ARN does not look like an IAM role ARN."; exit 1 ;;
+          esac
+          echo "Using release role: $ROLE_ARN"
+
       - name: Configure AWS credentials with GitHub OIDC
         if: steps.prep.outputs.mode != 'skip'
         uses: aws-actions/configure-aws-credentials@v4
