@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un ramo para ti ✿</title>
+<meta name="description" content="Un ramo de Gerberas y Tulipanes dibujado en caracteres de colores, con una nota para ti.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="gift-release" content="1">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  /* One terminal window, centred on pure black: the bouquet is the whole page. */
+  @font-face {
+    font-family: "Cactus Jack";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url("__FONT_DATA__") format("woff");
+  }
+  :root {
+    --bg: #000000;
+    --panel: #0c0c0e;
+    --line: #26262c;
+    --fg: #e6e6ea;
+    --muted: #8d8d98;
+    --accent: #ff5fa8;      /* ribbon pink */
+    --rose: #ff4d6d;        /* Open and Replay buttons */
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --display: "Cactus Jack", var(--serif);
+    --brush-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M 385.9 59.0 C 385.7 63.6 385.3 69.5 384.7 72.9 C 384.1 76.3 383.4 77.4 382.4 79.3 C 381.4 81.2 380.2 82.7 378.9 84.2 C 377.5 85.7 375.9 87.0 374.3 88.3 C 372.6 89.5 370.8 90.7 368.9 91.8 C 367.1 92.9 365.2 93.9 363.1 94.9 C 361.0 96.0 358.9 96.9 356.5 97.9 C 354.1 98.8 351.6 99.7 348.6 100.5 C 345.7 101.3 342.5 102.0 338.9 102.7 C 335.2 103.3 331.2 103.9 326.9 104.3 C 322.5 104.8 317.8 105.2 312.8 105.5 C 307.7 105.9 302.4 106.2 296.6 106.5 C 290.7 106.8 284.8 107.0 277.7 107.3 C 270.5 107.6 266.5 107.9 253.6 108.3 C 240.6 108.7 218.0 109.3 200.0 109.5 C 182.0 109.6 158.7 109.3 145.5 109.2 C 132.2 109.0 127.9 108.7 120.6 108.4 C 113.2 108.1 107.3 107.8 101.5 107.4 C 95.7 107.0 90.6 106.6 85.7 106.2 C 80.7 105.7 76.2 105.3 72.0 104.7 C 67.7 104.2 63.8 103.6 60.2 102.9 C 56.7 102.3 53.5 101.5 50.6 100.7 C 47.7 99.9 45.2 99.0 43.0 98.0 C 40.7 97.0 38.8 96.0 36.9 94.9 C 35.1 93.9 33.4 92.8 31.8 91.6 C 30.1 90.5 28.5 89.3 27.0 88.0 C 25.4 86.8 23.8 85.5 22.4 84.0 C 20.9 82.6 19.5 81.1 18.3 79.2 C 17.2 77.4 16.1 76.3 15.4 72.9 C 14.7 69.5 14.2 63.6 13.9 59.0 C 13.7 54.3 13.7 48.4 13.9 44.9 C 14.0 41.5 14.4 40.3 15.0 38.3 C 15.5 36.4 16.2 34.8 17.1 33.2 C 18.0 31.6 19.1 30.2 20.5 28.8 C 21.9 27.5 23.5 26.2 25.5 25.1 C 27.5 24.0 29.8 22.9 32.4 22.0 C 35.0 21.1 38.0 20.2 41.1 19.5 C 44.2 18.7 47.6 18.0 51.1 17.4 C 54.5 16.7 58.2 16.1 62.0 15.5 C 65.7 15.0 69.6 14.4 73.8 13.9 C 78.0 13.3 82.3 12.8 87.1 12.3 C 91.9 11.9 97.0 11.5 102.8 11.2 C 108.7 10.9 114.8 10.6 122.2 10.5 C 129.7 10.4 134.5 10.4 147.5 10.6 C 160.4 10.8 182.6 11.3 200.0 11.5 C 217.3 11.6 238.9 11.4 251.6 11.5 C 264.2 11.5 268.7 11.5 276.0 11.6 C 283.3 11.7 289.4 11.9 295.3 12.1 C 301.1 12.3 306.4 12.6 311.3 13.0 C 316.3 13.3 320.8 13.8 325.1 14.3 C 329.4 14.7 333.3 15.3 337.2 15.8 C 341.0 16.4 344.6 17.0 348.2 17.6 C 351.7 18.2 355.2 18.9 358.4 19.6 C 361.6 20.3 364.8 21.1 367.6 22.0 C 370.4 22.9 373.0 23.8 375.2 24.9 C 377.4 26.0 379.3 27.3 380.7 28.6 C 382.2 29.9 383.3 31.4 384.1 33.0 C 385.0 34.6 385.4 36.3 385.8 38.3 C 386.1 40.3 386.2 41.5 386.3 44.9 C 386.3 48.4 386.2 54.3 385.9 59.0 Z' fill='%23ff4d6d' stroke='%23d63b57' stroke-width='1.6'/%3E%3C/svg%3E");
+    --brush-back: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M 386.0 58.8 C 386.0 63.4 385.9 69.2 385.6 72.6 C 385.3 75.9 385.0 77.1 384.3 79.0 C 383.7 80.9 382.9 82.5 381.8 84.0 C 380.8 85.6 379.6 86.9 378.2 88.3 C 376.9 89.6 375.4 90.8 373.7 92.0 C 372.1 93.1 370.3 94.2 368.4 95.3 C 366.4 96.3 364.4 97.4 361.9 98.3 C 359.5 99.2 356.9 100.1 353.8 100.9 C 350.8 101.7 347.4 102.4 343.6 103.0 C 339.8 103.7 335.7 104.2 331.2 104.6 C 326.7 105.1 321.9 105.4 316.7 105.8 C 311.6 106.1 306.2 106.4 300.3 106.7 C 294.4 107.0 288.5 107.2 281.3 107.5 C 274.1 107.8 270.0 108.1 256.9 108.4 C 243.9 108.7 221.1 109.3 203.1 109.3 C 185.1 109.4 162.0 108.9 149.0 108.6 C 135.9 108.4 131.8 108.0 124.7 107.6 C 117.5 107.3 111.9 106.9 106.2 106.5 C 100.6 106.1 95.6 105.6 90.8 105.2 C 86.1 104.7 81.7 104.2 77.5 103.7 C 73.3 103.2 69.5 102.6 65.9 102.0 C 62.3 101.3 59.1 100.6 56.1 99.9 C 53.1 99.1 50.4 98.3 47.9 97.4 C 45.3 96.5 43.0 95.6 40.8 94.6 C 38.6 93.6 36.5 92.6 34.4 91.6 C 32.3 90.5 30.2 89.4 28.2 88.2 C 26.2 87.0 24.2 85.7 22.5 84.3 C 20.8 82.8 19.2 81.3 17.9 79.5 C 16.7 77.6 15.6 76.4 15.0 73.0 C 14.3 69.6 14.0 63.5 14.0 58.8 C 14.0 54.1 14.3 48.1 14.8 44.6 C 15.2 41.2 16.0 40.0 16.9 38.1 C 17.8 36.1 18.8 34.5 20.1 33.0 C 21.3 31.5 22.8 30.1 24.5 28.8 C 26.2 27.5 28.1 26.4 30.3 25.3 C 32.5 24.2 35.0 23.2 37.7 22.3 C 40.4 21.4 43.4 20.7 46.5 19.9 C 49.6 19.2 52.9 18.5 56.2 17.8 C 59.6 17.2 63.1 16.5 66.7 15.9 C 70.4 15.3 74.0 14.7 78.1 14.1 C 82.1 13.6 86.3 13.0 91.1 12.6 C 95.8 12.1 100.8 11.7 106.6 11.4 C 112.4 11.1 118.5 10.8 125.8 10.7 C 133.2 10.6 138.0 10.6 150.8 10.7 C 163.7 10.8 185.7 11.3 203.1 11.3 C 220.4 11.4 242.2 11.0 255.1 10.9 C 267.9 10.9 272.6 10.8 280.1 10.8 C 287.6 10.9 293.9 11.0 299.9 11.2 C 306.0 11.3 311.4 11.6 316.5 12.0 C 321.6 12.3 326.2 12.8 330.6 13.2 C 335.0 13.7 339.0 14.3 342.8 14.9 C 346.7 15.4 350.2 16.1 353.6 16.8 C 357.1 17.5 360.3 18.2 363.3 19.0 C 366.3 19.8 369.1 20.7 371.5 21.7 C 373.9 22.7 376.0 23.7 377.8 24.9 C 379.5 26.1 380.9 27.4 382.0 28.8 C 383.1 30.1 383.7 31.6 384.3 33.3 C 384.9 34.9 385.1 36.5 385.4 38.5 C 385.6 40.5 385.8 41.7 385.9 45.0 C 386.0 48.4 386.0 54.2 386.0 58.8 Z' fill='%23ff4d6d' stroke='%23d63b57' stroke-width='1.6'/%3E%3C/svg%3E");
+    --brush-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M 386.0 61.4 C 386.2 66.1 386.2 72.0 386.0 75.4 C 385.8 78.8 385.3 80.0 384.6 82.0 C 384.0 83.9 383.1 85.5 382.1 87.1 C 381.0 88.6 379.8 90.0 378.4 91.4 C 377.1 92.7 375.6 94.0 373.8 95.1 C 372.1 96.3 370.2 97.4 367.9 98.4 C 365.7 99.4 363.2 100.4 360.3 101.2 C 357.4 102.0 354.2 102.8 350.6 103.4 C 347.1 104.1 343.2 104.6 339.0 105.1 C 334.9 105.6 330.4 106.0 325.8 106.3 C 321.1 106.7 316.3 106.9 311.1 107.2 C 305.9 107.5 300.7 107.8 294.8 108.0 C 289.0 108.2 283.1 108.4 275.9 108.6 C 268.7 108.7 264.3 108.9 251.7 108.9 C 239.1 108.9 217.4 108.6 200.1 108.7 C 182.9 108.7 161.0 109.2 148.1 109.3 C 135.3 109.4 130.7 109.3 123.2 109.3 C 115.8 109.2 109.5 109.1 103.4 109.0 C 97.3 108.8 91.8 108.6 86.6 108.3 C 81.3 108.0 76.6 107.6 72.1 107.1 C 67.7 106.7 63.7 106.1 60.0 105.5 C 56.4 104.8 53.1 104.1 50.1 103.3 C 47.0 102.5 44.3 101.7 41.7 100.8 C 39.1 99.9 36.7 98.9 34.4 98.0 C 32.1 97.0 30.0 95.9 28.0 94.8 C 25.9 93.7 24.0 92.6 22.4 91.3 C 20.7 90.0 19.2 88.6 18.0 87.1 C 16.8 85.6 15.8 84.0 15.2 82.0 C 14.5 80.1 14.1 78.9 13.9 75.4 C 13.7 72.0 13.8 66.1 14.0 61.4 C 14.2 56.7 14.6 50.9 15.1 47.5 C 15.7 44.1 16.3 42.9 17.2 41.0 C 18.0 39.1 19.0 37.5 20.3 36.0 C 21.5 34.5 23.0 33.2 24.7 31.9 C 26.4 30.6 28.3 29.5 30.4 28.4 C 32.5 27.4 34.9 26.4 37.3 25.5 C 39.7 24.5 42.2 23.7 44.9 22.8 C 47.5 22.0 50.2 21.1 53.1 20.3 C 55.9 19.5 58.9 18.7 62.1 18.0 C 65.4 17.2 68.8 16.5 72.7 15.8 C 76.5 15.2 80.7 14.6 85.4 14.0 C 90.2 13.5 95.3 13.1 101.1 12.7 C 106.9 12.3 113.0 12.0 120.4 11.8 C 127.9 11.5 132.3 11.4 145.6 11.2 C 158.9 11.0 182.0 10.6 200.1 10.7 C 218.2 10.7 241.1 11.3 254.2 11.6 C 267.3 11.9 271.5 12.1 278.7 12.5 C 285.8 12.8 291.5 13.2 297.1 13.7 C 302.7 14.1 307.5 14.6 312.2 15.1 C 316.9 15.6 321.1 16.1 325.2 16.7 C 329.4 17.2 333.2 17.8 337.0 18.4 C 340.7 18.9 344.3 19.5 347.6 20.2 C 351.0 20.9 354.2 21.6 357.1 22.4 C 360.0 23.2 362.7 24.0 365.1 25.0 C 367.5 26.0 369.5 27.0 371.4 28.1 C 373.2 29.3 374.7 30.5 376.1 31.8 C 377.5 33.1 378.7 34.5 379.8 36.1 C 380.8 37.6 381.8 39.2 382.6 41.1 C 383.5 43.0 384.2 44.1 384.8 47.5 C 385.4 50.9 385.8 56.7 386.0 61.4 Z' fill='none' stroke='%23ff4d6d' stroke-width='3.6' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    --paper-tall: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 420' preserveAspectRatio='none'%3E%3Cpath d='M 313.2 210.0 C 313.2 241.3 313.0 284.0 312.9 303.7 C 312.8 323.4 312.6 321.2 312.4 328.0 C 312.2 334.9 311.9 340.0 311.5 345.0 C 311.1 350.1 310.6 354.3 309.9 358.3 C 309.3 362.3 308.5 365.7 307.6 369.0 C 306.7 372.2 305.7 375.0 304.5 377.6 C 303.4 380.3 302.1 382.6 300.7 384.8 C 299.3 387.0 297.9 389.0 296.3 390.8 C 294.7 392.7 293.0 394.4 291.2 396.0 C 289.4 397.5 287.5 399.0 285.4 400.3 C 283.3 401.6 281.1 402.8 278.6 403.8 C 276.1 404.9 273.4 405.7 270.4 406.5 C 267.4 407.3 264.3 407.9 260.5 408.5 C 256.8 409.0 253.0 409.5 248.0 409.9 C 242.9 410.3 244.6 410.7 230.0 411.0 C 215.3 411.4 183.4 411.7 160.0 411.9 C 136.6 412.2 104.3 412.4 89.5 412.5 C 74.7 412.6 76.2 412.6 71.0 412.4 C 65.7 412.1 61.9 411.8 58.1 411.2 C 54.3 410.7 51.2 409.9 48.2 409.0 C 45.2 408.1 42.6 407.0 40.2 405.9 C 37.8 404.7 35.6 403.3 33.6 401.9 C 31.5 400.4 29.7 398.9 27.9 397.1 C 26.2 395.4 24.6 393.6 23.1 391.6 C 21.7 389.6 20.3 387.4 19.1 385.0 C 17.9 382.6 16.8 380.1 15.8 377.2 C 14.8 374.4 14.0 371.4 13.3 368.0 C 12.5 364.6 11.9 361.1 11.3 357.1 C 10.7 353.1 10.2 348.9 9.7 344.0 C 9.3 339.0 8.9 334.1 8.5 327.3 C 8.1 320.6 7.8 322.9 7.6 303.4 C 7.4 283.8 7.2 241.1 7.2 210.0 C 7.2 178.9 7.2 136.1 7.4 116.5 C 7.6 96.9 8.0 99.3 8.4 92.6 C 8.8 85.9 9.4 81.1 9.9 76.2 C 10.5 71.4 11.2 67.4 11.9 63.5 C 12.6 59.7 13.4 56.3 14.2 53.0 C 15.0 49.7 15.8 46.7 16.8 43.9 C 17.7 41.0 18.7 38.4 19.9 36.0 C 21.0 33.5 22.3 31.2 23.7 29.1 C 25.1 27.0 26.6 25.1 28.3 23.4 C 30.0 21.6 31.8 20.0 33.8 18.5 C 35.9 17.0 38.0 15.7 40.4 14.5 C 42.8 13.2 45.3 12.1 48.2 11.1 C 51.2 10.1 54.2 9.2 57.9 8.4 C 61.6 7.6 65.3 7.0 70.5 6.5 C 75.6 6.1 74.0 5.8 88.9 5.7 C 103.8 5.6 136.4 5.7 160.0 5.9 C 183.6 6.2 215.9 6.7 230.6 7.2 C 245.3 7.7 243.4 8.3 248.4 9.0 C 253.5 9.6 257.1 10.4 260.7 11.1 C 264.4 11.9 267.4 12.7 270.3 13.6 C 273.3 14.5 275.9 15.4 278.4 16.5 C 280.8 17.6 283.0 18.8 285.1 20.1 C 287.2 21.4 289.1 22.9 290.9 24.5 C 292.6 26.2 294.2 27.9 295.7 29.9 C 297.3 31.8 298.6 33.9 299.9 36.2 C 301.2 38.4 302.4 40.8 303.6 43.5 C 304.7 46.1 305.8 48.9 306.7 52.0 C 307.7 55.2 308.6 58.5 309.3 62.3 C 310.1 66.2 310.8 70.2 311.3 75.1 C 311.8 80.1 312.2 85.0 312.5 91.9 C 312.8 98.7 313.0 96.5 313.1 116.2 C 313.2 135.9 313.2 178.7 313.2 210.0 Z' fill='%23efe3d1' stroke='%23d9cbb6' stroke-width='1.4'/%3E%3C/svg%3E");
+    --paper-wide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 220' preserveAspectRatio='none'%3E%3Cpath d='M 351.7 110.0 C 351.6 125.7 351.4 147.2 351.2 157.1 C 351.0 167.0 350.8 165.8 350.5 169.2 C 350.1 172.7 349.8 175.2 349.2 177.7 C 348.7 180.2 348.1 182.3 347.4 184.3 C 346.7 186.3 345.8 188.0 344.9 189.7 C 344.0 191.4 343.0 192.8 341.9 194.3 C 340.8 195.7 339.7 197.0 338.4 198.3 C 337.1 199.5 335.8 200.7 334.2 201.8 C 332.7 202.9 331.1 204.0 329.2 204.9 C 327.3 205.8 325.3 206.7 323.0 207.4 C 320.7 208.1 318.2 208.8 315.4 209.3 C 312.5 209.9 309.5 210.3 306.1 210.7 C 302.6 211.1 299.0 211.4 294.8 211.7 C 290.5 212.0 286.3 212.2 280.5 212.5 C 274.7 212.7 276.8 213.0 260.0 213.2 C 243.3 213.4 206.7 213.7 180.0 213.8 C 153.3 213.9 116.4 213.8 99.6 213.7 C 82.7 213.5 84.7 213.4 78.9 213.1 C 73.1 212.8 69.0 212.4 64.9 212.0 C 60.8 211.6 57.4 211.1 54.1 210.5 C 50.9 210.0 48.1 209.4 45.4 208.7 C 42.7 208.1 40.3 207.4 38.1 206.6 C 35.8 205.9 33.8 205.1 31.8 204.2 C 29.9 203.3 28.2 202.4 26.6 201.3 C 25.0 200.3 23.6 199.1 22.3 197.9 C 21.0 196.7 19.9 195.3 18.8 193.9 C 17.7 192.5 16.8 191.0 15.8 189.3 C 14.9 187.7 14.0 186.0 13.1 184.1 C 12.2 182.1 11.4 180.2 10.6 177.8 C 9.8 175.4 9.0 173.0 8.3 169.7 C 7.6 166.3 7.0 167.6 6.6 157.7 C 6.2 147.7 5.8 125.9 5.7 110.0 C 5.6 94.1 5.6 72.1 5.8 62.1 C 6.0 52.1 6.3 53.2 6.7 49.8 C 7.1 46.3 7.7 43.8 8.3 41.3 C 8.9 38.8 9.6 36.7 10.4 34.7 C 11.2 32.7 12.1 31.0 13.1 29.4 C 14.1 27.7 15.3 26.3 16.6 24.9 C 17.8 23.6 19.3 22.4 20.8 21.3 C 22.4 20.2 24.1 19.2 26.0 18.3 C 27.8 17.4 29.8 16.6 31.9 15.8 C 34.0 15.1 36.2 14.4 38.6 13.7 C 40.9 13.0 43.4 12.4 46.1 11.8 C 48.8 11.2 51.6 10.6 54.9 10.1 C 58.1 9.6 61.5 9.1 65.7 8.7 C 69.8 8.3 74.0 8.0 79.8 7.8 C 85.6 7.6 83.8 7.5 100.5 7.5 C 117.2 7.5 153.6 7.7 180.0 7.8 C 206.4 7.9 242.5 7.9 259.1 8.0 C 275.7 8.1 273.8 8.2 279.6 8.4 C 285.4 8.6 289.7 8.8 294.0 9.0 C 298.3 9.2 301.9 9.5 305.3 9.9 C 308.8 10.2 311.8 10.7 314.7 11.2 C 317.6 11.7 320.1 12.3 322.5 12.9 C 324.9 13.6 327.1 14.3 329.1 15.2 C 331.2 16.0 333.1 16.8 334.9 17.8 C 336.7 18.8 338.3 19.8 339.9 20.9 C 341.4 22.0 342.9 23.2 344.2 24.5 C 345.5 25.9 346.6 27.3 347.6 29.0 C 348.6 30.7 349.4 32.5 350.1 34.5 C 350.7 36.6 351.2 38.8 351.5 41.4 C 351.8 44.0 352.0 46.6 352.1 50.2 C 352.2 53.7 352.1 52.7 352.1 62.7 C 352.0 72.7 351.8 94.3 351.7 110.0 Z' fill='%23efe3d1' stroke='%23d9cbb6' stroke-width='1.4'/%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--mono);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px 16px 28px;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .stage {
+    width: min(100%, 920px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+  }
+  .stage.open { opacity: 1; }
+  .term {
+    /* as wide as fits, but never taller than the screen (canvas ~1.07x as
+       tall as wide, plus the bar, the note and the Replay button) */
+    position: relative;
+    width: min(100%, 920px, calc((100dvh - 232px) * 0.95));
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .term-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .term-frame path { filter: drop-shadow(0 10px 30px rgb(255 95 168 / 0.10)); }
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 20px;
+    background: transparent;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .bar-line {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 7px;
+    pointer-events: none;
+  }
+  .dots { display: flex; gap: 7px; width: 47px; }
+  .dots i {
+    width: 11px;
+    height: 11px;
+    display: block;
+    border-radius: 46% 54% 48% 52% / 52% 46% 54% 48%;
+  }
+  .dots i:nth-child(2) { border-radius: 52% 48% 55% 45% / 47% 53% 45% 55%; }
+  .dots i:nth-child(3) { border-radius: 48% 52% 46% 54% / 54% 48% 52% 46%; }
+  .dots i:nth-child(1) { background: #ff5f57; }
+  .dots i:nth-child(2) { background: #febc2e; }
+  .dots i:nth-child(3) { background: #28c840; }
+  .bar .name {
+    flex: 1;
+    text-align: center;
+    font: 400 32px / 1 var(--display);
+    letter-spacing: 0.02em;
+    color: #e9dfcf;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .screen { background: var(--bg); }
+  canvas { display: block; width: 100%; height: auto; }
+  /* The note lives inside the window, under the bouquet. */
+  .note { padding: 0 22px 14px; text-align: center; }
+  .note-msg {
+    margin: 6px 0 0;
+    font: 400 clamp(30px, 5vw, 46px) / 1.05 var(--display);
+    letter-spacing: 0.01em;
+    color: #f6f2f8;
+    overflow-wrap: anywhere;
+  }
+  .caret {
+    display: inline-block;
+    width: 2px;
+    height: 0.85em;
+    margin-left: 2px;
+    vertical-align: -0.06em;
+    background: var(--accent);
+    animation: blink 1s steps(1) infinite;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 16px;
+    min-height: 38px;
+  }
+  button {
+    font: 400 32px / 1 var(--display);
+    --btn-ls: 0.02em;
+    letter-spacing: var(--btn-ls);
+    color: var(--bg);
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    border: 0;
+    border-radius: 0;
+    padding: 4px 24px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: 50% 50%;
+    transition: transform 0.18s ease;
+  }
+  /* Cactus Jack's caps sit low in the line box; lift the ink to the optical
+     centre and cancel the trailing letter-space so the visible letters centre. */
+  button > span {
+    display: inline-block;
+    transform: translate(var(--nudge-x, 0px), -0.14em);
+    margin-right: calc(-1 * var(--btn-ls));
+  }
+  #replay {
+    color: var(--rose);
+    --nudge-x: 0.056em;
+    background-image: var(--brush-line);
+    padding: 4px 26px;
+    transform: rotate(-0.7deg);
+  }
+  /* Hand-painted pill: takes you back to the dedication. */
+  #back {
+    font-size: 32px;
+    letter-spacing: 0.02em;
+    --nudge-x: 0.088em;
+    color: #000;
+    background-image: var(--brush-back);
+    padding: 4px 26px;
+    transform: rotate(0.9deg);
+    filter: drop-shadow(0 4px 14px rgb(255 77 109 / 0.28));
+  }
+  #open:hover, #back:hover, #replay:hover { transform: rotate(0deg) scale(1.02); }
+  #open:active, #back:active, #replay:active { transform: rotate(0deg) scale(0.98); }
+  button:focus { outline: none; }
+  body.keyboard button:focus-visible { outline: 2px dashed var(--rose); outline-offset: 6px; }
+  #status { font-size: 12px; color: var(--muted); min-height: 1em; }
+  #status:empty { display: none; }
+  /* The embedded player runs invisibly; shown only if a browser refuses to
+     start it from our own Open button. */
+  .sc {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sc.show {
+    position: static;
+    width: min(100%, 920px);
+    height: 20px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #gate {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    transition: opacity 0.8s ease;
+  }
+  #gate.leaving { opacity: 0; pointer-events: none; }
+  #gate .gate-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 24px;
+    width: 100%;
+    max-width: min(94vw, 780px);
+    text-align: center;
+  }
+  .gate-to,
+  .gate-sub,
+  .gate-from {
+    width: 100%;
+    text-align: center;
+  }
+  .gate-to {
+    margin: 0;
+    font: 400 clamp(64px, 11vw, 118px) / 1 var(--display);
+    letter-spacing: 0.01em;
+    color: #f8f4fa;
+  }
+  .gate-sub {
+    margin: 0;
+    font: 400 clamp(36px, 6vw, 62px) / 1.1 var(--display);
+    letter-spacing: 0.01em;
+    color: #cbb9da;
+  }
+  .gate-from {
+    margin: 16px 0 8px;
+    font: 400 clamp(26px, 3.2vw, 38px) / 1 var(--display);
+    letter-spacing: 0.02em;
+    color: var(--accent);
+  }
+  /* Two small keepsakes: the candle photo and a muted loop of the two of us. */
+  .keepsakes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 2vw, 18px);
+    margin: 12px 0 2px;
+  }
+  .keepsake {
+    position: relative;
+    margin: 0;
+    padding: 7px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    filter: drop-shadow(0 8px 18px rgb(233 223 207 / 0.10));
+  }
+  .keepsake-tall {
+    width: clamp(112px, 13vw, 148px);
+    background-image: var(--paper-tall);
+    transform: rotate(-2.2deg);
+  }
+  .keepsake-wide {
+    width: clamp(132px, 15.5vw, 172px);
+    background-image: var(--paper-wide);
+    transform: rotate(1.8deg);
+  }
+  .keepsake img,
+  .keepsake video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+    background: #000;
+  }
+  .keepsake img { aspect-ratio: 3 / 4; object-fit: cover; }
+  .keepsake video { aspect-ratio: 16 / 9; object-fit: cover; }
+  .keepsake::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 46%;
+    height: 13px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgb(246 238 225 / 0.62);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+    pointer-events: none;
+  }
+  #gate .heart { color: var(--rose); font-size: 22px; animation: beat 1.6s ease-in-out infinite; }
+  #open {
+    margin-top: 10px;
+    font: 400 46px / 1 var(--display);
+    --btn-ls: 0.03em;
+    --nudge-x: 0.09em;
+    letter-spacing: var(--btn-ls);
+    padding: 6px 30px;
+    border-radius: 0;
+    color: #000;
+    background-image: var(--brush-open);
+    box-shadow: none;
+    filter: drop-shadow(0 0 14px rgb(255 77 109 / 0.35));
+    transform: rotate(-1.1deg);
+    animation: brushGlow 2.4s ease-in-out infinite;
+  }
+  @keyframes beat { 0%, 100% { opacity: 0.35; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.08); } }
+  @keyframes brushGlow {
+    0%, 100% { filter: drop-shadow(0 0 8px rgb(255 77 109 / 0.28)); }
+    50% { filter: drop-shadow(0 0 20px rgb(255 77 109 / 0.55)); }
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .stage, #gate { transition: none; }
+    #gate .heart, #open, .caret { animation: none; }
+  }
+  [hidden] { display: none !important; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .nojs {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--mono);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<noscript><div class="nojs">Necesitás JavaScript para ver el ramo.</div></noscript>
+
+<div id="gate" aria-live="polite">
+  <div class="gate-inner">
+    <p class="gate-to" id="gate-to" hidden></p>
+    <p class="gate-sub" id="gate-sub" hidden>lo mejor que me pasó este año</p>
+    <div class="keepsakes">
+      <figure class="keepsake keepsake-tall">
+        <img src="__CANDLE__" alt="Dos manos sosteniendo dos velitas" decoding="async">
+      </figure>
+      <figure class="keepsake keepsake-wide">
+        <video id="juntos" src="__JUNTOS__" autoplay muted loop playsinline preload="auto"
+               aria-label="Un recuerdo juntos"></video>
+      </figure>
+    </div>
+    <p class="gate-from" id="gate-from" hidden></p>
+    <span class="heart" id="wait" aria-label="Cargando">♡</span>
+    <button id="open" type="button" aria-label="Abrir el ramo" hidden><span>Open</span></button>
+  </div>
+</div>
+
+<div class="stage" id="stage" role="region" aria-label="Ramo" aria-hidden="true" inert>
+  <div class="term">
+    <svg class="term-frame" viewBox="0 0 800 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M 796.4 500.0 C 796.3 638.5 795.9 842.9 795.8 915.4 C 795.7 987.9 795.6 929.7 795.5 934.9 C 795.4 940.1 795.3 943.2 795.1 946.6 C 795.0 949.9 794.8 952.5 794.5 954.9 C 794.3 957.4 794.1 959.4 793.8 961.3 C 793.5 963.2 793.1 964.8 792.8 966.4 C 792.4 967.9 792.0 969.2 791.5 970.4 C 791.1 971.7 790.6 972.7 790.1 973.8 C 789.6 974.8 789.1 975.7 788.5 976.6 C 788.0 977.5 787.4 978.3 786.8 979.1 C 786.3 979.9 785.7 980.7 785.1 981.5 C 784.5 982.2 783.9 983.0 783.3 983.7 C 782.7 984.4 782.0 985.1 781.3 985.8 C 780.6 986.5 779.9 987.2 779.2 987.8 C 778.4 988.4 777.6 989.0 776.6 989.6 C 775.7 990.1 774.7 990.7 773.6 991.1 C 772.5 991.6 771.3 992.0 769.9 992.4 C 768.5 992.8 767.0 993.1 765.3 993.4 C 763.6 993.7 761.7 994.0 759.5 994.2 C 757.2 994.4 754.9 994.6 751.7 994.8 C 748.4 994.9 746.0 995.1 740.0 995.2 C 734.1 995.3 825.6 995.4 716.2 995.5 C 606.8 995.6 193.1 995.7 83.7 995.7 C -25.7 995.7 65.6 995.7 59.6 995.7 C 53.7 995.6 51.1 995.5 47.9 995.4 C 44.6 995.3 42.3 995.1 40.0 994.9 C 37.7 994.7 35.9 994.4 34.2 994.1 C 32.5 993.8 31.0 993.4 29.6 993.0 C 28.2 992.7 27.0 992.3 25.9 991.8 C 24.7 991.4 23.7 990.9 22.7 990.4 C 21.7 990.0 20.8 989.5 19.9 989.0 C 19.0 988.5 18.2 987.9 17.4 987.4 C 16.6 986.8 15.9 986.2 15.2 985.6 C 14.5 985.0 13.8 984.3 13.2 983.6 C 12.6 982.8 12.0 982.1 11.5 981.2 C 11.0 980.3 10.5 979.4 10.1 978.3 C 9.7 977.2 9.3 976.1 9.0 974.8 C 8.7 973.6 8.4 972.2 8.2 970.7 C 8.0 969.3 7.8 967.7 7.6 965.9 C 7.4 964.2 7.3 962.3 7.2 960.2 C 7.0 958.1 6.9 955.9 6.8 953.4 C 6.7 950.8 6.6 948.2 6.5 944.7 C 6.4 941.3 6.3 938.1 6.2 932.9 C 6.2 927.7 6.0 978.5 6.1 913.4 C 6.1 848.4 6.4 680.7 6.3 542.9 C 6.3 405.0 6.0 165.8 5.9 86.4 C 5.9 7.1 6.0 72.1 6.0 66.8 C 6.1 61.6 6.2 58.4 6.3 55.0 C 6.4 51.6 6.5 49.0 6.6 46.4 C 6.8 43.9 6.9 41.7 7.0 39.6 C 7.2 37.6 7.3 35.7 7.5 34.0 C 7.7 32.2 7.9 30.6 8.1 29.1 C 8.3 27.6 8.5 26.1 8.7 24.8 C 9.0 23.5 9.3 22.2 9.6 21.1 C 9.9 19.9 10.3 18.9 10.8 17.9 C 11.2 16.9 11.7 16.0 12.3 15.2 C 12.8 14.4 13.5 13.7 14.2 13.1 C 14.9 12.4 15.6 11.9 16.5 11.4 C 17.3 10.9 18.2 10.5 19.2 10.1 C 20.2 9.7 21.2 9.3 22.3 9.0 C 23.4 8.7 24.6 8.4 25.9 8.1 C 27.1 7.9 28.5 7.6 29.9 7.4 C 31.4 7.1 33.0 6.9 34.8 6.7 C 36.6 6.5 38.5 6.3 40.8 6.2 C 43.1 6.0 45.4 5.9 48.7 5.8 C 52.0 5.7 54.5 5.6 60.5 5.6 C 66.4 5.5 -24.6 5.5 84.5 5.6 C 193.7 5.6 606.3 5.6 715.4 5.7 C 824.5 5.8 733.3 5.9 739.2 6.0 C 745.1 6.1 747.6 6.3 750.8 6.4 C 754.1 6.6 756.4 6.7 758.7 6.9 C 761.0 7.0 762.9 7.2 764.7 7.4 C 766.5 7.6 768.1 7.8 769.6 8.0 C 771.1 8.3 772.4 8.5 773.6 8.8 C 774.9 9.1 776.0 9.5 777.0 9.9 C 778.1 10.3 779.0 10.7 779.9 11.3 C 780.8 11.8 781.6 12.3 782.3 13.0 C 783.0 13.6 783.7 14.3 784.3 15.0 C 784.9 15.7 785.5 16.5 786.1 17.3 C 786.6 18.2 787.1 19.0 787.6 19.9 C 788.1 20.8 788.6 21.8 789.0 22.8 C 789.5 23.8 789.9 24.8 790.4 25.9 C 790.8 27.0 791.3 28.1 791.7 29.4 C 792.1 30.7 792.5 32.0 792.9 33.5 C 793.2 35.1 793.6 36.7 793.9 38.6 C 794.2 40.4 794.5 42.4 794.7 44.9 C 795.0 47.3 795.2 49.8 795.3 53.2 C 795.5 56.5 795.6 59.7 795.7 64.9 C 795.8 70.1 795.8 12.0 795.9 84.5 C 796.0 157.0 796.4 361.5 796.4 500.0 Z" fill="none" stroke="#e9dfcf" stroke-opacity="0.82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+    <div class="bar">
+      <svg class="bar-line" viewBox="0 0 800 12" preserveAspectRatio="none" aria-hidden="true"><path d="M 4.0 7.5 C 38.7 6.8 47.3 6.9 56.0 6.8 C 64.7 6.9 73.3 7.4 82.0 7.5 C 90.7 7.6 99.3 7.3 108.0 7.4 C 116.7 7.1 125.3 6.2 134.0 5.9 C 142.7 5.5 151.3 5.3 160.0 4.8 C 168.7 4.7 177.3 5.3 186.0 5.1 C 194.7 5.2 203.3 5.2 212.0 5.3 C 220.7 5.2 229.3 4.6 238.0 4.5 C 246.7 4.3 255.3 4.4 264.0 4.2 C 272.7 4.4 281.3 5.3 290.0 5.5 C 298.7 5.9 307.3 6.4 316.0 6.8 C 324.7 7.0 333.3 6.5 342.0 6.7 C 350.7 6.6 359.3 6.5 368.0 6.5 C 376.7 6.6 385.3 7.2 394.0 7.4 C 402.7 7.6 411.3 7.7 420.0 8.0 C 428.7 7.9 437.3 7.1 446.0 7.0 C 454.7 6.6 463.3 6.0 472.0 5.6 C 480.7 5.4 489.3 5.8 498.0 5.5 C 506.7 5.5 515.3 5.8 524.0 5.8 C 532.7 5.7 541.3 5.0 550.0 4.9 C 558.7 4.6 567.3 4.2 576.0 3.9 C 584.7 3.9 593.3 4.6 602.0 4.5 C 610.7 4.9 619.3 5.6 628.0 5.9 C 636.7 6.2 645.3 5.9 654.0 6.2 C 662.7 6.2 671.3 5.9 680.0 5.9 C 688.7 6.0 697.3 6.6 706.0 6.7 C 714.7 7.0 723.3 7.6 732.0 7.9 C 740.7 8.1 749.3 7.6 758.0 7.8 C 766.7 7.5 775.3 6.7 784.0 6.5 " fill="none" stroke="#e9dfcf" stroke-opacity="0.62" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="name" id="bar-name">~/for-you</span>
+      <span style="width:47px"></span>
+    </div>
+    <div class="screen">
+      <canvas id="screen" width="880" height="920" role="img" aria-label="Un ramo giratorio de Gerberas y Tulipanes dibujado en caracteres de colores"></canvas>
+      <div class="note">
+        <p class="note-msg" aria-hidden="true"><span id="msg"></span><span class="caret" id="caret" aria-hidden="true"></span></p>
+        <p class="sr-only" id="note-live" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="back" type="button" aria-label="Volver a la dedicatoria"><span>Return</span></button>
+    <button id="replay" type="button" aria-label="Repetir el florecer"><span>Replay bloom</span></button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </div>
+</div>
+
+<iframe id="sc" class="sc" title="I Root — Michael Nau" allow="autoplay; encrypted-media"
+        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A309952156&amp;color=%23ff5fa8&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+const META = __META__;
+const BLOB = "__BLOB__";
+
+// The link may override the baked-in note: ?msg=...&to=...&from=...&title=...
+try {
+  const params = new URLSearchParams(location.search);
+  for (const key of ['message', 'to', 'from', 'title']) {
+    if (params.has(key)) META[key] = params.get(key);
+  }
+} catch (e) {}
+
+const canvas = document.getElementById('screen');
+const ctx = canvas.getContext('2d');
+const statusEl = document.getElementById('status');
+const { w: W, h: H, n: N, period: PERIOD, chars: CHARS, palette } = META;
+const COLORS = [null, ...palette];
+const BG = '#000000';
+const replayBtn = document.getElementById('replay');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const juntos = document.getElementById('juntos');
+if (reduced) { try { juntos.pause(); } catch (e) {} }
+
+// Only show the focus ring for keyboard users; the gate focuses Open for us.
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') document.body.classList.add('keyboard');
+}, true);
+document.addEventListener('pointerdown', () => {
+  document.body.classList.remove('keyboard');
+}, true);
+
+// The first NI frames are the bloom (played once, INTRO seconds long); the
+// N frames after them loop forever.
+const INTRO = META.intro, NI = META.ni;
+const message = [...(META.message || '')];
+
+// ---- The note and the dedication ------------------------------------------
+const msgEl = document.getElementById('msg');
+const caret = document.getElementById('caret');
+const barName = document.getElementById('bar-name');
+const gateTo = document.getElementById('gate-to');
+const gateSub = document.getElementById('gate-sub');
+const gateFrom = document.getElementById('gate-from');
+const noteLive = document.getElementById('note-live');
+const title = META.title || '~/for-you';
+barName.textContent = title;
+document.title = META.to ? `Para ${META.to} ✿` : 'Un ramo para ti ✿';
+if (META.to) {
+  gateTo.textContent = `Para ${META.to},`;
+  gateTo.hidden = false;
+  gateSub.hidden = false;
+}
+if (META.from) {
+  gateFrom.textContent = `De ${META.from}`;
+  gateFrom.hidden = false;
+}
+
+const TYPE_DELAY = 900;    // ms after the reveal before typing starts
+const TYPE_MS = 34;        // ms per character
+const REVEAL_MS = 1400;    // matches the .stage opacity transition
+let typing = { start: 0, shown: 0, done: false };
+let typingTimer = 0;
+
+function startTyping(delay = TYPE_DELAY) {
+  msgEl.textContent = '';
+  noteLive.textContent = '';
+  typing.shown = 0;
+  typing.done = !message.length;
+  caret.hidden = typing.done;
+  if (typing.done) return;
+  if (reduced) {
+    msgEl.textContent = message.join('');
+    noteLive.textContent = message.join('');
+    typing.shown = message.length;
+    typing.done = true;
+    caret.hidden = true;
+    return;
+  }
+  typing.start = performance.now() + delay;
+}
+
+function tickTyping(now) {
+  if (typing.done) return;
+  if (now < typing.start) return;
+  const n = Math.min(message.length, Math.floor((now - typing.start) / TYPE_MS));
+  if (n !== typing.shown) {
+    typing.shown = n;
+    msgEl.textContent = message.slice(0, n).join('');
+  }
+  if (typing.shown >= message.length) {
+    typing.done = true;
+    noteLive.textContent = message.join('');
+    setTimeout(() => { caret.hidden = true; }, 900);
+  }
+}
+
+// ---- Frame player ----------------------------------------------------------
+let frames = null, playing = false, frameIdx = -1, t0 = performance.now(), offset = 0;
+function indexAt(elapsed) {
+  elapsed = Math.max(0, elapsed);     // a frame stamped just before a tap
+  if (elapsed < INTRO) return Math.min(NI - 1, Math.floor(elapsed / INTRO * NI));
+  return NI + Math.floor(((elapsed - INTRO) % PERIOD) / PERIOD * N) % N;
+}
+let cw = 0, chh = 0, tw = 0, th = 0;
+let frameImage = null, framePixels = null;
+let glyphMasks = null, colorLuts = null;
+const FONT_SCALE = 0.56;      // glyph size relative to cell width
+
+function layout(build = true) {
+  const cssW = canvas.parentElement.clientWidth || 880;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cw = cssW / W;                 // a cell is half as wide as it is tall
+  chh = cw * 2.05;
+  const ntw = Math.max(1, Math.round(cw * dpr));
+  const nth = Math.max(1, Math.round(chh * dpr));
+  const changed = ntw !== tw || nth !== th;
+  tw = ntw;
+  th = nth;
+  canvas.style.height = (chh * H) + 'px';
+  canvas.width = W * tw;
+  canvas.height = H * th;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (changed || !frameImage) {
+    frameImage = ctx.createImageData(canvas.width, canvas.height);
+    framePixels = new Uint32Array(frameImage.data.buffer);
+  }
+  if (build && (changed || !glyphMasks)) {
+    buildGlyphs();
+    buildLuts();
+  }
+}
+
+// Rasterise each glyph once into a small alpha mask. A frame is painted into
+// one ImageData buffer through per-colour alpha lookup tables, then committed
+// with a single putImageData: no per-cell fillText/drawImage calls at all.
+function buildGlyphs() {
+  glyphMasks = new Array(CHARS.length).fill(null);
+  const c = document.createElement('canvas');
+  c.width = tw;
+  c.height = th;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  if (!g) return;
+  g.font = `700 ${tw / FONT_SCALE}px "JetBrains Mono", ui-monospace, Menlo, monospace`;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillStyle = '#ffffff';
+  const stride = W * tw;
+  for (let gi = 1; gi < CHARS.length; gi++) {
+    g.clearRect(0, 0, tw, th);
+    g.fillText(CHARS[gi], tw / 2, th / 2);
+    const data = g.getImageData(0, 0, tw, th).data;
+    const offs = [], aa = [];
+    for (let y = 0; y < th; y++) {
+      for (let x = 0; x < tw; x++) {
+        const a = data[(y * tw + x) * 4 + 3];
+        if (a) { offs.push(y * stride + x); aa.push(a); }
+      }
+    }
+    if (offs.length) glyphMasks[gi] = { offs: Uint32Array.from(offs), aa: Uint8Array.from(aa) };
+  }
+}
+
+function buildLuts() {
+  colorLuts = new Array(COLORS.length).fill(null);
+  for (let c = 1; c < COLORS.length; c++) {
+    const hex = COLORS[c];
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    const lut = new Uint32Array(256);
+    for (let a = 1; a < 256; a++) {
+      const rr = (r * a / 255 + 0.5) | 0;
+      const gg = (g * a / 255 + 0.5) | 0;
+      const bb = (b * a / 255 + 0.5) | 0;
+      lut[a] = (0xff000000 | (bb << 16) | (gg << 8) | rr) >>> 0;
+    }
+    colorLuts[c] = lut;
+  }
+}
+
+function draw(i) {
+  if (!frames || !framePixels || !glyphMasks || !colorLuts) {
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    return;
+  }
+  const px = framePixels;
+  px.fill(0xff000000);
+  const base = i * W * H;
+  const stride = W * tw;
+  let rowBase = 0, row = 0;
+  for (let y = 0; y < H; y++, rowBase += th * stride) {
+    for (let x = 0; x < W; x++, row++) {
+      const v = frames[base + row];
+      if (!v) continue;
+      const mask = glyphMasks[v & 15];
+      const lut = colorLuts[v >> 4];
+      if (!mask || !lut) continue;
+      const start = rowBase + x * tw;
+      const offs = mask.offs, aa = mask.aa;
+      for (let k = 0; k < offs.length; k++) px[start + offs[k]] = lut[aa[k]];
+    }
+  }
+  ctx.putImageData(frameImage, 0, 0);
+}
+
+function tick(now) {
+  if (playing) {
+    const i = indexAt((now - t0) / 1000 + offset);
+    if (i !== frameIdx) { frameIdx = i; draw(i); }
+    tickTyping(now);
+  }
+  requestAnimationFrame(tick);
+}
+
+async function decode() {
+  const bin = Uint8Array.from(atob(BLOB), ch => ch.charCodeAt(0));
+  const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate'));
+  const buf = await new Response(stream).arrayBuffer();
+  return new Uint16Array(buf);
+}
+
+window.addEventListener('resize', () => { layout(); if (frameIdx >= 0) draw(frameIdx); });
+
+// ---- Opening and music -----------------------------------------------------
+// "I Root" by Michael Nau streams from SoundCloud through an invisible
+// embedded player, driven by its Widget API; nothing is downloaded or rehosted.
+//
+// On load the page asks the player to start. If the browser lets it play
+// unprompted, the bouquet fades in with the music. If the browser holds sound
+// back until the visitor interacts (most phones), a black screen offers a
+// single "Open" button; that tap calls play() straight from the click handler,
+// so the tap itself counts as the permission, and the bouquet fades in at the
+// same moment. Should a browser still refuse, the next tap anywhere asks
+// again. Playback is never retried on its own.
+const gate = document.getElementById('gate');
+const openBtn = document.getElementById('open');
+const waitHeart = document.getElementById('wait');
+const stage = document.getElementById('stage');
+const scFrame = document.getElementById('sc');
+let widget = null, scReady = false, scPlaying = false, failed = false;
+let phase = 'deciding';            // deciding -> gate -> open
+let wantPlay = true, fallbackTimer = 0, decideTimer = 0, gateTimer = 0;
+let framesReady = false, revealed = false, revealedAt = 0;
+
+const TAP_EVENTS = ['pointerdown', 'touchend', 'keydown'];
+function onTap() { if (!scPlaying) play(); }
+function waitForTap() { TAP_EVENTS.forEach(e => window.addEventListener(e, onTap, { capture: true })); }
+function stopWaitingForTap() { TAP_EVENTS.forEach(e => window.removeEventListener(e, onTap, { capture: true })); }
+
+function startBouquet(typingDelay = 0) {
+  if (!framesReady || !revealed) return;
+  layout();
+  t0 = performance.now();
+  offset = 0;
+  frameIdx = -1;
+  playing = !reduced;
+  clearTimeout(typingTimer);
+  if (typingDelay && !reduced) {
+    // The window is still fading in: hold the note until the frame is fully
+    // there, then start the typewriter.
+    msgEl.textContent = '';
+    typing.shown = 0;
+    typing.done = false;
+    typing.start = Infinity;           // hold the cursor until the timer fires
+    caret.hidden = true;
+    typingTimer = setTimeout(() => startTyping(0), typingDelay);
+  } else {
+    startTyping();
+  }
+  if (reduced) draw(NI);             // reduced motion: one still, fully bloomed
+}
+function reveal() {
+  if (revealed) return;
+  revealed = true;
+  phase = 'open';
+  revealedAt = performance.now();
+  clearTimeout(decideTimer);
+  try { juntos.pause(); } catch (e) {}
+  gate.classList.add('leaving');
+  gateTimer = setTimeout(() => {
+    gate.inert = true;
+    gate.setAttribute('aria-hidden', 'true');
+    gate.style.visibility = 'hidden';    // after the fade, fully out of the way
+  }, 900);
+  stage.inert = false;
+  stage.setAttribute('aria-hidden', 'false');
+  stage.classList.add('open');
+  startBouquet(REVEAL_MS + 260);
+}
+function showGate() {
+  if (phase !== 'deciding') return;
+  phase = 'gate';
+  waitHeart.hidden = true;
+  openBtn.hidden = false;
+  openBtn.focus({ preventScroll: true });
+}
+
+function setPlaying(on) {
+  scPlaying = on;
+  if (on) {
+    clearTimeout(fallbackTimer);
+    stopWaitingForTap();
+    if (!revealed && phase !== 'gate') reveal();   // never re-open from the card
+  }
+}
+function play() {
+  wantPlay = true;
+  if (scReady) widget.play();         // called inside the tap handler
+}
+// After a tap that should have started the song: if nothing is playing a few
+// seconds later, show the player's own bar for one direct tap.
+function expectPlayback() {
+  clearTimeout(fallbackTimer);
+  fallbackTimer = setTimeout(() => {
+    if (scPlaying || failed) return;
+    scFrame.classList.add('show');
+    waitForTap();                     // try again on the next tap anywhere
+  }, 3500);
+}
+function musicUnavailable() {
+  if (failed) return;
+  failed = true;
+  clearTimeout(fallbackTimer);
+  if (!revealed) showGate();          // still let them open the flowers, quietly
+}
+
+openBtn.addEventListener('click', () => { play(); reveal(); expectPlayback(); });
+
+function initPlayer() {
+  if (!window.SC || !SC.Widget) { musicUnavailable(); return; }
+  widget = SC.Widget(scFrame);
+  const E = SC.Widget.Events;
+  widget.bind(E.READY, () => {
+    scReady = true;
+    setPlaying(false);
+    if (phase === 'deciding') {
+      showGate();                                // the dedication is the entry point
+    } else if (wantPlay) {
+      widget.play();                             // tapped before the player was ready
+    }
+  });
+  // A blocked attempt reports PLAY then PAUSE straight away, so the song only
+  // counts as playing once it is actually moving.
+  widget.bind(E.PLAY_PROGRESS, () => { if (!scPlaying && wantPlay) setPlaying(true); });
+  widget.bind(E.PAUSE, () => { setPlaying(false); if (phase === 'deciding') showGate(); });
+  widget.bind(E.FINISH, () => { widget.seekTo(0); widget.play(); });   // play it again
+  widget.bind(E.ERROR, musicUnavailable);
+  setTimeout(() => { if (!scReady) musicUnavailable(); }, 12000);
+  // A slow connection shouldn't leave a black screen: offer the button.
+  setTimeout(() => { if (!scPlaying) showGate(); }, 6000);
+}
+initPlayer();
+
+replayBtn.addEventListener('click', () => {
+  if (!revealed) return;
+  clearTimeout(typingTimer);
+  t0 = performance.now();
+  offset = 0;
+  frameIdx = -1;
+  playing = !reduced;
+  startTyping();
+  if (reduced) draw(NI);
+});
+
+// "Return" on the flowers page: one click takes you back to the dedication.
+const backBtn = document.getElementById('back');
+let returning = false;
+backBtn.addEventListener('click', () => {
+  if (!revealed || returning) return;
+  returning = true;
+  clearTimeout(gateTimer);
+  clearTimeout(fallbackTimer);
+  clearTimeout(typingTimer);
+  stopWaitingForTap();
+  playing = false;
+  revealed = false;
+  phase = 'gate';
+  scPlaying = false;
+  wantPlay = false;                   // don't let a late play event re-open the page
+  if (scReady) { try { widget.pause(); } catch (e) {} }
+  setTimeout(() => {                  // a play request from the tap may land late
+    if (!revealed && scReady) { try { widget.pause(); } catch (e) {} }
+  }, 300);
+  typing.done = true;
+  caret.hidden = true;
+  msgEl.textContent = '';
+  noteLive.textContent = '';
+  // Mirror the opening: the card is still mounted at zero opacity, so simply
+  // letting it fade back in while the bouquet fades out works on the first
+  // click — no double tap, no display/opacity race.
+  gate.inert = false;
+  gate.removeAttribute('aria-hidden');
+  gate.style.visibility = 'visible';
+  gate.classList.remove('leaving');
+  stage.inert = true;
+  stage.setAttribute('aria-hidden', 'true');
+  if (!reduced) {
+    try { const p = juntos.play(); if (p) p.catch(() => {}); } catch (e) {}
+  }
+  stage.classList.remove('open');
+  window.scrollTo(0, 0);
+  openBtn.hidden = false;
+  waitHeart.hidden = true;
+  openBtn.focus({ preventScroll: true });
+  returning = false;
+});
+
+(async () => {
+  layout(false);
+  draw(0);
+  try { await document.fonts.load('700 16px "JetBrains Mono"'); } catch (e) {}
+  try { await document.fonts.load('italic 32px "Instrument Serif"'); } catch (e) {}
+  try {
+    frames = await decode();
+  } catch (e) {
+    statusEl.textContent = 'Este navegador no pudo cargar la animación. Probá con una versión actual de Chrome, Safari o Firefox.';
+    reveal();
+    return;
+  }
+  framesReady = true;
+  layout();
+  draw(0);
+  requestAnimationFrame(tick);
+  startBouquet(revealed
+    ? Math.max(0, REVEAL_MS + 260 - (performance.now() - revealedAt))
+    : 0);
+})();
+</script>
+</body>
+</html>

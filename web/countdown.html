@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un regalo para ti</title>
+<meta name="description" content="Un regalo para ti.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Crect x='13' y='27' width='38' height='25' rx='3' fill='%23efe3d1'/%3E%3Crect x='9' y='19' width='46' height='10' rx='3' fill='%23efe3d1'/%3E%3Crect x='29' y='19' width='6' height='33' fill='%23ff4d6d'/%3E%3Cpath d='M32 19c-7-10-16-3-8 3 3 2 6 1 8-3z' fill='%23ff4d6d'/%3E%3Cpath d='M32 19c7-10 16-3 8 3-3 2-6 1-8-3z' fill='%23ff4d6d'/%3E%3C/svg%3E">
+<style>
+  @font-face {
+    font-family: "Cactus Jack";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url("__FONT_DATA__") format("woff");
+  }
+  :root {
+    --bg: #000000;
+    --cream: #efe3d1;
+    --cream-line: #e9dfcf;
+    --paper-edge: #d9cbb6;
+    --ink: #6b1f2a;
+    --ink-soft: #a34a5a;
+    --rose: #ff4d6d;
+    --display: "Cactus Jack", Georgia, "Times New Roman", serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--display);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 18px;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  main {
+    margin: auto;
+    width: min(100%, 620px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .to {
+    margin: 0 0 6px;
+    font: 400 clamp(36px, 6vw, 54px) / 1 var(--display);
+    letter-spacing: 0.01em;
+    color: var(--cream);
+  }
+  .gift {
+    position: relative;
+    width: clamp(190px, 32vw, 250px);
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transform: rotate(-1.2deg);
+    transition: transform 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gift:hover { transform: rotate(0deg) scale(1.01); }
+  .giftbox {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 14px 26px rgb(255 77 109 / 0.12));
+  }
+  .lid {
+    transform-box: fill-box;
+    transform-origin: 50% 92%;
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .gift:hover .lid { transform: translateY(-3px); }
+  .gift.opened .lid { transform: translateY(-26px) rotate(-8deg); }
+  .tag {
+    position: absolute;
+    top: 10%;
+    right: -3%;
+    padding: 3px 9px;
+    font-size: clamp(16px, 2.4vw, 20px);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1.5px solid var(--paper-edge);
+    border-radius: 4px 8px 5px 9px / 7px 5px 9px 6px;
+    box-shadow: 0 3px 8px rgb(0 0 0 / 0.35);
+    transform: rotate(8deg);
+    pointer-events: none;
+  }
+  .hint {
+    margin: 12px 0 0;
+    font: 400 clamp(26px, 3.4vw, 34px) / 1 var(--display);
+    letter-spacing: 0.04em;
+    color: var(--rose);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  .surprise {
+    width: 100%;
+    margin-top: 20px;
+    outline: none;
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .surprise.show { opacity: 1; transform: none; }
+  .paper {
+    position: relative;
+    margin: 0 auto;
+    width: min(100%, 560px);
+    padding: clamp(20px, 4vw, 32px) clamp(16px, 3.6vw, 30px);
+    color: var(--ink);
+    background: var(--cream);
+    border: 1.5px solid var(--paper-edge);
+    border-radius: 24px 30px 20px 28px / 28px 20px 32px 22px;
+    transform: rotate(-0.6deg);
+    box-shadow: 0 18px 40px rgb(255 77 109 / 0.08);
+  }
+  .paper::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 28%;
+    height: 15px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgb(239 227 209 / 0.72);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+    pointer-events: none;
+  }
+  .joke {
+    margin: 0 0 18px;
+    font: 400 clamp(24px, 3.8vw, 36px) / 1.08 var(--display);
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+  .count {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(12px, 3vw, 26px);
+  }
+  .unit { min-width: 58px; }
+  .unit span {
+    display: block;
+    font: 400 clamp(38px, 6vw, 58px) / 1 var(--display);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .unit small {
+    display: block;
+    margin-top: 4px;
+    font-size: clamp(24px, 2.8vw, 30px);
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+  .gift:focus-visible { outline: 2px dashed var(--rose); outline-offset: 8px; }
+  [hidden] { display: none !important; }
+  @keyframes pulse { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+  @media (max-width: 520px) {
+    .count { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; }
+    .unit { min-width: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gift, .lid, .surprise { transition: none; }
+    .hint { animation: none; }
+  }
+</style>
+</head>
+<body>
+<script>
+  const META = __WAIT_META__;
+</script>
+
+<main class="wait">
+  <p class="to" id="to" hidden></p>
+
+  <button class="gift" id="giftbox" type="button" aria-label="Abrir el regalo" aria-expanded="false">
+    <svg class="giftbox" viewBox="0 0 320 320" aria-hidden="true">
+      <ellipse cx="160" cy="286" rx="92" ry="10" fill="#150b0e"/>
+      <path d="M 60 154 C 78 149 104 152 128 150 C 168 147 216 152 252 149 C 262 148 266 155 266 165 L 264 258 C 264 268 256 274 244 274 L 78 274 C 66 274 58 268 58 258 L 56 165 C 56 155 56 155 60 154 Z"
+            fill="#efe3d1" stroke="#d9cbb6" stroke-width="3"/>
+      <path d="M 148 155 L 172 155 L 172 274 L 148 274 Z" fill="#ff4d6d" stroke="#d63b57" stroke-width="2"/>
+      <g class="lid">
+        <path d="M 44 116 C 70 110 100 114 130 112 C 180 108 232 114 270 112 C 278 112 282 118 282 126 L 280 146 C 280 153 275 157 267 157 L 53 157 C 45 157 40 153 40 146 L 40 126 C 40 118 42 116 44 116 Z"
+              fill="#efe3d1" stroke="#d9cbb6" stroke-width="3"/>
+        <path d="M 148 112 L 172 112 L 172 157 L 148 157 Z" fill="#ff4d6d" stroke="#d63b57" stroke-width="2"/>
+        <path d="M 160 112 C 116 70 94 94 120 112 C 132 120 150 116 160 112 Z" fill="#ff4d6d" stroke="#d63b57" stroke-width="2"/>
+        <path d="M 160 112 C 204 70 226 94 200 112 C 188 120 170 116 160 112 Z" fill="#ff4d6d" stroke="#d63b57" stroke-width="2"/>
+        <circle cx="160" cy="112" r="11" fill="#ff4d6d" stroke="#d63b57" stroke-width="2"/>
+      </g>
+    </svg>
+    <span class="tag" aria-hidden="true">25.12</span>
+  </button>
+
+  <p class="hint" id="hint">ábreme</p>
+
+  <section class="surprise" id="surprise" hidden tabindex="-1" aria-live="polite">
+    <div class="paper">
+      <p class="joke">JAJAJA te la creíste,<br>te toca esperar:</p>
+      <div class="count" role="timer" aria-label="Tiempo restante">
+        <div class="unit"><span id="d">00</span><small>días</small></div>
+        <div class="unit"><span id="h">00</span><small>horas</small></div>
+        <div class="unit"><span id="m">00</span><small>min</small></div>
+        <div class="unit"><span id="s">00</span><small>seg</small></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<noscript><p style="color:#efe3d1">Este regalo necesita JavaScript.</p></noscript>
+
+<script>
+  const target = new Date(META.unlock);
+  const $ = (id) => document.getElementById(id);
+
+  if (META.to) {
+    $('to').textContent = `Para ${META.to},`;
+    $('to').hidden = false;
+  }
+
+  let opened = false;
+  const box = $('giftbox');
+  box.addEventListener('click', () => {
+    if (opened) return;
+    opened = true;
+    box.classList.add('opened');
+    box.setAttribute('aria-expanded', 'true');
+    $('hint').hidden = true;
+    const surprise = $('surprise');
+    surprise.hidden = false;
+    requestAnimationFrame(() => surprise.classList.add('show'));
+    surprise.focus({ preventScroll: true });
+  });
+
+  const pad = (n) => String(n).padStart(2, '0');
+  let timer = 0;
+  function tick() {
+    const left = target.getTime() - Date.now();
+    if (left <= 0) {
+      ['d', 'h', 'm', 's'].forEach((id) => { $(id).textContent = '00'; });
+      if (timer) clearInterval(timer);
+      return;
+    }
+    $('d').textContent = pad(Math.floor(left / 86400000));
+    $('h').textContent = pad(Math.floor(left / 3600000) % 24);
+    $('m').textContent = pad(Math.floor(left / 60000) % 60);
+    $('s').textContent = pad(Math.floor(left / 1000) % 60);
+  }
+  tick();
+  timer = setInterval(tick, 250);
+</script>
+</body>
+</html>

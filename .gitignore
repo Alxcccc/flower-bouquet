@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.mp3
+
+# Private keepsakes and personal configuration (never commit)
+web/keepsakes/
+.env
+.env.*
+amplify.jsonc
+
+# Generated pages and build output
+.build/
+docs/
+web/index.html
+web/wait.html
+fake-deploy/
+real-deploy/
+
+# Local archives and reference material
+web/*.zip
+*.zip
+inspiration/

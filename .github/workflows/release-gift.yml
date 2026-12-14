@@ -1,0 +1,119 @@
+name: Release gift
+
+on:
+  schedule:
+    # 2026-12-25 00:00 in America/Bogota (UTC-5) is 05:00 UTC.
+    # The first run starts early and sleeps until midnight in case GitHub's
+    # scheduler is delayed; the second run is an idempotent backup.
+    - cron: '30 4 25 12 *'
+    - cron: '0 5 25 12 *'
+  workflow_dispatch:
+    inputs:
+      check:
+        description: 'Solo comprobar acceso y mostrar el deployment objetivo'
+        type: boolean
+        default: true
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: gift-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: gift-release
+    steps:
+      - name: Decide whether to wait
+        id: prep
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="2026-12-25T05:00:00Z"
+          target_epoch=$(date -u -d "$target" +%s)
+          now=$(date -u +%s)
+          release_end=$((target_epoch + 86400))
+          check="${{ inputs.check }}"
+          if [ "$check" = "true" ]; then
+            echo "Mode: check only."
+            echo "mode=check" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$now" -ge "$release_end" ]; then
+            echo "The release window has passed; nothing to do."
+            echo "mode=skip" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$now" -lt "$target_epoch" ]; then
+            wait=$((target_epoch - now))
+            if [ "$wait" -gt 21600 ]; then
+              echo "::error::This manual run is more than 6 hours before midnight; use the check option until release day."
+              exit 1
+            fi
+            echo "Waiting ${wait}s until 2026-12-25T00:00:00 America/Bogota (05:00:00 UTC)."
+            sleep "$wait"
+          fi
+          echo "mode=promote" >> "$GITHUB_OUTPUT"
+
+      - name: Update AWS CLI v2
+        if: steps.prep.outputs.mode != 'skip'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -sSfo awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
+          unzip -q awscliv2.zip
+          sudo ./aws/install --update
+          aws --version
+          aws amplifygen3 help > /dev/null
+
+      - name: Configure AWS credentials with GitHub OIDC
+        if: steps.prep.outputs.mode != 'skip'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-session-name: gift-release-${{ github.run_id }}
+          aws-region: us-east-2
+
+      - name: Promote the prepared gift deployment
+        if: steps.prep.outputs.mode != 'skip'
+        shell: bash
+        env:
+          MODE: ${{ steps.prep.outputs.mode }}
+        run: |
+          set -euo pipefail
+          role_name="flower-bouquet-release"
+          role_json="$(aws iam get-role --role-name "$role_name" --output json)"
+          app="$(jq -r '.Role.Tags[]? | select(.Key=="amplifyApp") | .Value' <<<"$role_json")"
+          target="$(jq -r '.Role.Tags[]? | select(.Key=="targetDeploymentId") | .Value' <<<"$role_json")"
+          if [ -z "$app" ] || [ -z "$target" ]; then
+            echo "::error::Release role is missing amplifyApp or targetDeploymentId."
+            exit 1
+          fi
+          active="$(aws amplifygen3 deployment get --app "$app" --env production --output json | jq -r '.DeploymentId // empty')"
+          echo "App: $app | active: ${active:-none} | target: $target"
+          if [ "$MODE" = "check" ]; then
+            echo "Check passed: OIDC role, tags and deployment lookup work."
+            exit 0
+          fi
+          if [ "$active" = "$target" ]; then
+            echo "Target deployment is already active; nothing to promote."
+            exit 0
+          fi
+          aws amplifygen3 deployment promote --app "$app" --id "$target" --env production
+          for attempt in $(seq 1 24); do
+            active="$(aws amplifygen3 deployment get --app "$app" --env production --output json | jq -r '.DeploymentId // empty')"
+            if [ "$active" = "$target" ]; then
+              body="$(curl -fsSL "https://${app}.amplify.app/?release_check=$(date +%s)")"
+              if printf '%s' "$body" | grep -q 'name="gift-release"'; then
+                echo "Gift is live at https://${app}.amplify.app/"
+                exit 0
+              fi
+            fi
+            sleep 5
+          done
+          echo "::error::Promotion did not verify as live within 120s. Check the deployment and CDN cache."
+          exit 1
