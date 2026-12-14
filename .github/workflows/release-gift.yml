@@ -1,6 +1,9 @@
 name: Release gift
 
 on:
+  push:
+    paths:
+      - '.github/workflows/release-gift.yml'
   schedule:
     # 2026-12-25 00:00 in America/Bogota (UTC-5) is 05:00 UTC.
     # The first run starts early and sleeps until midnight in case GitHub's
@@ -37,6 +40,11 @@ jobs:
           now=$(date -u +%s)
           release_end=$((target_epoch + 86400))
           check="${{ inputs.check }}"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "Workflow file changed; running a check only."
+            echo "mode=check" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [ "$check" = "true" ]; then
             echo "Mode: check only."
             echo "mode=check" >> "$GITHUB_OUTPUT"
