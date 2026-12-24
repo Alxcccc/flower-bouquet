@@ -7,9 +7,10 @@ on:
   schedule:
     # 2026-12-25 00:00 in America/Bogota (UTC-5) is 05:00 UTC.
     # The first run starts early and sleeps until midnight in case GitHub's
-    # scheduler is delayed; the second run is an idempotent backup.
+    # scheduler is delayed; the later runs are idempotent backups.
     - cron: '30 4 25 12 *'
     - cron: '0 5 25 12 *'
+    - cron: '10 5 25 12 *'
   workflow_dispatch:
     inputs:
       check:
@@ -129,16 +130,37 @@ jobs:
             exit 0
           fi
           aws amplifygen3 deployment promote --app "$app" --id "$target" --env production
-          for attempt in $(seq 1 24); do
+
+          # The deployment becoming active is the promotion's success condition.
+          active=""
+          for attempt in $(seq 1 36); do
             active="$(aws amplifygen3 deployment get --app "$app" --env production --output json | jq -r '.DeploymentId // empty')"
             if [ "$active" = "$target" ]; then
-              body="$(curl -fsSL "https://${app}.amplify.app/?release_check=$(date +%s)")"
-              if printf '%s' "$body" | grep -q 'name="gift-release"'; then
-                echo "Gift is live at https://${app}.amplify.app/"
-                exit 0
-              fi
+              echo "Active deployment is now $target."
+              break
             fi
             sleep 5
           done
-          echo "::error::Promotion did not verify as live within 120s. Check the deployment and CDN cache."
-          exit 1
+          if [ "$active" != "$target" ]; then
+            echo "::error::Deployment did not become active within 180s (active: ${active:-unknown})."
+            exit 1
+          fi
+
+          # The CDN purge is best-effort and can take several minutes at some
+          # edges. Observe the visible URL for up to 5 minutes, but never fail
+          # a promotion that already succeeded because a cache is still warm.
+          visible=0
+          for attempt in $(seq 1 60); do
+            fresh="$(curl -fsSL "https://${app}.amplify.app/?release_check=$(date +%s)" || true)"
+            plain="$(curl -fsSL "https://${app}.amplify.app/" || true)"
+            if printf '%s' "$fresh" | grep -q 'name="gift-release"' \
+              && printf '%s' "$plain" | grep -q 'name="gift-release"'; then
+              echo "Gift is live on https://${app}.amplify.app/"
+              visible=1
+              break
+            fi
+            sleep 5
+          done
+          if [ "$visible" -ne 1 ]; then
+            echo "::warning::Promotion succeeded and $target is active, but the plain production URL has not refreshed from the CDN cache yet."
+          fi
