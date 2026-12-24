@@ -1,0 +1,86 @@
+name: Rehearsal production release
+
+on:
+  push:
+    paths:
+      - '.github/workflows/test-production-2pm.yml'
+  schedule:
+    - cron: '55 18 24 12 *'
+    - cron: '0 19 24 12 *'
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: production-rehearsal
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    environment: gift-release
+    steps:
+      - name: Wait until 14:00 Bogota (19:00 UTC)
+        shell: bash
+        run: |
+          set -euo pipefail
+          target_epoch=$(date -u -d "2026-12-24T19:00:00Z" +%s)
+          now=$(date -u +%s)
+          if [ "$now" -lt "$target_epoch" ]; then
+            wait=$((target_epoch - now))
+            echo "Waiting ${wait}s until 2026-12-24T14:00:00-05:00."
+            sleep "$wait"
+          fi
+          echo "Release time reached: $(date -u +%FT%TZ)"
+
+      - name: Update AWS CLI v2
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -sSfo awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
+          unzip -q awscliv2.zip
+          sudo ./aws/install --update
+          aws --version
+          aws amplifygen3 help > /dev/null
+
+      - name: Configure AWS credentials with GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-session-name: production-rehearsal-${{ github.run_id }}
+          aws-region: us-east-2
+
+      - name: Promote production target and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          role_json="$(aws iam get-role --role-name flower-bouquet-release --output json)"
+          app="$(jq -r '.Role.Tags[]? | select(.Key=="amplifyApp") | .Value' <<<"$role_json")"
+          target="$(jq -r '.Role.Tags[]? | select(.Key=="targetDeploymentId") | .Value' <<<"$role_json")"
+          if [ -z "$app" ] || [ -z "$target" ]; then
+            echo "::error::Release role is missing amplifyApp or targetDeploymentId."
+            exit 1
+          fi
+          active="$(aws amplifygen3 deployment get --app "$app" --env production --output json | jq -r '.DeploymentId // empty')"
+          echo "App=$app active=$active target=$target"
+          if [ "$active" != "$target" ]; then
+            aws amplifygen3 deployment promote --app "$app" --id "$target" --env production
+          else
+            echo "Target deployment is already active."
+          fi
+          for attempt in $(seq 1 24); do
+            active="$(aws amplifygen3 deployment get --app "$app" --env production --output json | jq -r '.DeploymentId // empty')"
+            if [ "$active" = "$target" ]; then
+              fresh="$(curl -fsSL "https://${app}.amplify.app/?rehearsal=$(date +%s)")"
+              plain="$(curl -fsSL "https://${app}.amplify.app/")"
+              if printf '%s' "$fresh" | grep -q 'name="gift-release"' && printf '%s' "$plain" | grep -q 'name="gift-release"'; then
+                echo "Production now serves the gift at https://${app}.amplify.app/"
+                exit 0
+              fi
+            fi
+            sleep 5
+          done
+          echo "::error::Promotion issued but verification did not see the gift on production."
+          exit 1
